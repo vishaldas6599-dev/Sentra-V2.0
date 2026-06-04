@@ -1,0 +1,152 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Redefine brand and common core colors to match brand orange #f48120 and true black */
+  --color-brand-blue: #f48120;
+  --color-brand-teal: #d0650c;
+  --color-brand-amber: #f48120;
+
+  /* Remap deep slate/onyx layers to absolute pure black */
+  --color-slate-950: #000000;
+  --color-slate-900: #060606;
+  --color-slate-850: #0c0c0c;
+  --color-slate-800: #121212;
+
+  /* Map standard tailwind build-in amber classes directly to the brand orange #f48120 */
+  --color-amber-50: #fffbf7;
+  --color-amber-100: #ffeede;
+  --color-amber-200: #ffd8bc;
+  --color-amber-300: #ffb57e;
+  --color-amber-400: #ffa15d;
+  --color-amber-500: #f48120; /* Brand Orange */
+  --color-amber-600: #d0650c;
+  --color-amber-700: #aa4d0a;
+  --color-amber-800: #883a0a;
+  --color-amber-900: #6a2e0a;
+
+  --color-onyx-950: #000000;
+  --color-onyx-900: #050505;
+  --animate-spin-slow: spin 15s linear infinite;
+}
+
+@layer base {
+  body {
+    @apply bg-black text-slate-300 font-sans antialiased selection:bg-amber-500/30 overflow-x-clip;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display tracking-tight text-white;
+  }
+}
+
+/* Illuminating Text Shadow Glow Utilities */
+.text-glow-headline {
+  text-shadow: 0 0 15px rgba(244, 129, 32, 0.7), 0 0 35px rgba(244, 129, 32, 0.3);
+}
+
+.text-glow-amber {
+  text-shadow: 0 0 10px rgba(244, 129, 32, 0.55), 0 0 20px rgba(244, 129, 32, 0.2);
+}
+
+.cyber-grid {
+  background-image: 
+    linear-gradient(to right, rgba(244, 129, 32, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(244, 129, 32, 0.05) 1px, transparent 1px);
+  background-size: 80px 80px;
+}
+
+.cyber-grid-fine {
+  background-image: 
+    linear-gradient(to right, rgba(244, 129, 32, 0.02) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(244, 129, 32, 0.02) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+.spotlight {
+  background: radial-gradient(circle 400px at var(--mouse-x) var(--mouse-y), rgba(244, 129, 32, 0.05), transparent 80%);
+}
+
+.shimmer-sweep {
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.05), transparent);
+}
+
+.glass {
+  @apply bg-white/[0.015] backdrop-blur-[12px] border border-white/[0.04] shadow-2xl;
+}
+
+.glass-panel {
+  @apply bg-neutral-950/70 backdrop-blur-[20px] border border-neutral-900/80 shadow-[0_0_50px_-10px_rgba(0,0,0,0.8)];
+}
+
+.glow-blue {
+  @apply text-amber-500 drop-shadow-[0_0_8px_rgba(244,129,32,0.6)];
+}
+
+.text-mask {
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.1);
+  color: transparent;
+}
+
+.scanline {
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(to right, transparent, rgba(244, 129, 32, 0.15), transparent);
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  animation: scan 3s linear infinite;
+}
+
+@keyframes scan {
+  from { top: 0% }
+  to { top: 100% }
+}
+
+.telemetry-font {
+  font-family: 'JetBrains Mono', monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.text-gradient {
+  @apply bg-clip-text text-transparent bg-gradient-to-r from-amber-500 to-amber-600;
+}
+
+.glow-hover {
+  @apply transition-all duration-300 hover:shadow-[0_0_30px_-5px_rgba(244,129,32,0.35)] hover:border-amber-500/40;
+}
+
+.marquee-content {
+  @apply flex gap-8 whitespace-nowrap;
+}
+
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+  animation: marquee 30s linear infinite;
+}
+
+@keyframes shimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+.animate-shimmer {
+  animation: shimmer 1.5s infinite;
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
