@@ -11,11 +11,11 @@
   --color-brand-teal: #d0650c;
   --color-brand-amber: #f48120;
 
-  /* Remap deep slate/onyx layers to absolute pure black */
-  --color-slate-950: #000000;
-  --color-slate-900: #060606;
-  --color-slate-850: #0c0c0c;
-  --color-slate-800: #121212;
+  /* Remap deep slate/onyx layers to rich, deep midnight and dark slate tones instead of absolute pure black */
+  --color-slate-950: #0a0f1d;
+  --color-slate-900: #0f172a;
+  --color-slate-850: #151f32;
+  --color-slate-800: #1a273b;
 
   /* Map standard tailwind build-in amber classes directly to the brand orange #f48120 */
   --color-amber-50: #fffbf7;
@@ -29,18 +29,26 @@
   --color-amber-800: #883a0a;
   --color-amber-900: #6a2e0a;
 
-  --color-onyx-950: #000000;
-  --color-onyx-900: #050505;
+  --color-onyx-950: #0a0f1d;
+  --color-onyx-900: #0f172a;
   --animate-spin-slow: spin 15s linear infinite;
 }
 
 @layer base {
   body {
-    @apply bg-black text-slate-300 font-sans antialiased selection:bg-amber-500/30 overflow-x-clip;
+    @apply bg-slate-950 text-slate-300 font-sans antialiased selection:bg-amber-500/30 overflow-x-clip;
+  }
+
+  .light body {
+    @apply bg-slate-50 text-slate-800;
   }
 
   h1, h2, h3, h4, h5, h6 {
     @apply font-display tracking-tight text-white;
+  }
+
+  .light h1, .light h2, .light h3, .light h4, .light h5, .light h6 {
+    @apply text-slate-900;
   }
 }
 
@@ -75,12 +83,95 @@
   background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.05), transparent);
 }
 
+:root {
+  --scroll-hue: 24;
+  --scroll-percent: 0;
+}
+
 .glass {
-  @apply bg-white/[0.015] backdrop-blur-[12px] border border-white/[0.04] shadow-2xl;
+  @apply bg-white/[0.02] backdrop-blur-3xl border border-white/10;
+  box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.7), 
+              inset 0 0 12px hsla(var(--scroll-hue, 24), 85%, 55%, 0.05),
+              0 0 30px -5px hsla(var(--scroll-hue, 24), 90%, 54%, calc(0.03 + var(--scroll-percent, 0) * 0.05));
+  border-color: hsla(var(--scroll-hue, 24), 70%, 50%, calc(0.1 + var(--scroll-percent, 0) * 0.08));
+  transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275), 
+              box-shadow 0.5s ease-out, 
+              border-color 0.5s ease-out, 
+              background-color 0.5s ease-out;
+  will-change: transform, box-shadow, border-color, background-color;
+}
+
+.glass:hover {
+  transform: translateY(-6px) scale(1.025);
+  background-color: rgba(255, 255, 255, 0.04);
+  border-color: hsla(var(--scroll-hue, 24), 90%, 50%, 0.35);
+  box-shadow: 0 35px 70px -10px rgba(0,0,0,0.85),
+              inset 0 0 15px hsla(var(--scroll-hue, 24), 90%, 55%, 0.08),
+              0 0 25px hsla(var(--scroll-hue, 24), 90%, 54%, calc(0.12 + var(--scroll-percent, 0) * 0.08));
+}
+
+.light .glass {
+  @apply bg-white/70 backdrop-blur-[12px] border border-slate-200/65;
+  box-shadow: 0 10px 30px -5px rgba(30, 41, 59, 0.04),
+              inset 0 0 10px hsla(var(--scroll-hue, 24), 85%, 50%, 0.02),
+              0 0 25px -5px hsla(var(--scroll-hue, 24), 90%, 45%, calc(0.02 + var(--scroll-percent, 0) * 0.04));
+  border-color: hsla(var(--scroll-hue, 24), 60%, 50%, calc(0.06 + var(--scroll-percent, 0) * 0.06));
+  transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275), 
+              box-shadow 0.5s ease-out, 
+              border-color 0.5s ease-out, 
+              background-color 0.5s ease-out;
+}
+
+.light .glass:hover {
+  transform: translateY(-6px) scale(1.025);
+  background-color: rgba(255, 255, 255, 0.8);
+  border-color: hsla(var(--scroll-hue, 24), 90%, 45%, 0.25);
+  box-shadow: 0 20px 45px rgba(30, 41, 59, 0.08),
+              inset 0 0 12px hsla(var(--scroll-hue, 24), 90%, 45%, 0.04),
+              0 0 20px hsla(var(--scroll-hue, 24), 90%, 45%, calc(0.08 + var(--scroll-percent, 0) * 0.05));
 }
 
 .glass-panel {
-  @apply bg-neutral-950/70 backdrop-blur-[20px] border border-neutral-900/80 shadow-[0_0_50px_-10px_rgba(0,0,0,0.8)];
+  @apply bg-white/[0.02] backdrop-blur-3xl border border-white/10;
+  box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.7), 
+              inset 0 0 12px hsla(var(--scroll-hue, 24), 85%, 55%, 0.05),
+              0 0 30px -5px hsla(var(--scroll-hue, 24), 90%, 54%, calc(0.03 + var(--scroll-percent, 0) * 0.05));
+  border-color: hsla(var(--scroll-hue, 24), 70%, 50%, calc(0.1 + var(--scroll-percent, 0) * 0.08));
+  transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275), 
+              box-shadow 0.5s ease-out, 
+              border-color 0.5s ease-out, 
+              background-color 0.5s ease-out;
+  will-change: transform, box-shadow, border-color, background-color;
+}
+
+.glass-panel:hover {
+  transform: translateY(-6px) scale(1.025);
+  background-color: rgba(255, 255, 255, 0.04);
+  border-color: hsla(var(--scroll-hue, 24), 90%, 50%, 0.35);
+  box-shadow: 0 35px 70px -10px rgba(0,0,0,0.85),
+              inset 0 0 15px hsla(var(--scroll-hue, 24), 90%, 55%, 0.08),
+              0 0 25px hsla(var(--scroll-hue, 24), 90%, 54%, calc(0.12 + var(--scroll-percent, 0) * 0.08));
+}
+
+.light .glass-panel {
+  @apply bg-white/90 backdrop-blur-[20px] border border-slate-200/90;
+  box-shadow: 0 20px 50px rgba(30, 41, 59, 0.06),
+              inset 0 0 10px hsla(var(--scroll-hue, 24), 85%, 50%, 0.02),
+              0 0 25px -5px hsla(var(--scroll-hue, 24), 90%, 45%, calc(0.02 + var(--scroll-percent, 0) * 0.04));
+  border-color: hsla(var(--scroll-hue, 24), 60%, 50%, calc(0.06 + var(--scroll-percent, 0) * 0.06));
+  transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275), 
+              box-shadow 0.5s ease-out, 
+              border-color 0.5s ease-out, 
+              background-color 0.5s ease-out;
+}
+
+.light .glass-panel:hover {
+  transform: translateY(-6px) scale(1.025);
+  background-color: rgba(255, 255, 255, 0.95);
+  border-color: hsla(var(--scroll-hue, 24), 90%, 45%, 0.25);
+  box-shadow: 0 25px 55px rgba(30, 41, 59, 0.1),
+              inset 0 0 12px hsla(var(--scroll-hue, 24), 90%, 45%, 0.04),
+              0 0 20px hsla(var(--scroll-hue, 24), 90%, 45%, calc(0.08 + var(--scroll-percent, 0) * 0.05));
 }
 
 .glow-blue {
@@ -150,3 +241,314 @@
   -ms-overflow-style: none;
   scrollbar-width: none;
 }
+
+/* --- High-Tech Cinematic Edge-Glow System (React Bits) --- */
+.border-glow-card {
+  --edge-proximity: 0;
+  --cursor-angle: 45deg;
+  --edge-sensitivity: 30;
+  --color-sensitivity: calc(var(--edge-sensitivity) + 20);
+  --border-radius: 24px;
+  --glow-padding: 30px;
+  --cone-spread: 25;
+
+  position: relative;
+  border-radius: var(--border-radius);
+  isolation: isolate;
+  transform: translate3d(0, 0, 0.01px);
+  display: grid;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  background: var(--card-bg, #0a0f1d);
+  overflow: visible;
+  box-shadow:
+    rgba(0, 0, 0, 0.4) 0px 20px 50px,
+    inset 0 0 12px rgba(244, 129, 32, 0.02);
+  transition: border-color 0.3s ease-out, box-shadow 0.3s ease-out;
+}
+
+.border-glow-card:hover {
+  border-color: rgba(244, 129, 32, 0.2);
+}
+
+.border-glow-card::before,
+.border-glow-card::after,
+.border-glow-card > .edge-light {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  transition: opacity 0.3s ease-out;
+  z-index: -1;
+}
+
+.border-glow-card:not(:hover):not(.sweep-active)::before,
+.border-glow-card:not(:hover):not(.sweep-active)::after,
+.border-glow-card:not(:hover):not(.sweep-active) > .edge-light {
+  opacity: 0;
+  transition: opacity 0.8s ease-in-out;
+}
+
+/* Color mesh-gradient border responsive to pointer */
+.border-glow-card::before {
+  border: 1px solid transparent;
+  background:
+    linear-gradient(var(--card-bg, #0a0f1d) 0 100%) padding-box,
+    linear-gradient(rgba(255, 255, 255, 0) 0% 100%) border-box,
+    var(--gradient-one, radial-gradient(at 80% 55%, hsla(24, 90%, 54%, 1) 0/0, transparent 50%)) border-box,
+    var(--gradient-two, radial-gradient(at 69% 34%, hsla(12, 100%, 40%, 1) 0/0, transparent 50%)) border-box,
+    var(--gradient-three, radial-gradient(at 8% 6%, hsla(38, 100%, 60%, 1) 0/0, transparent 50%)) border-box,
+    var(--gradient-four, radial-gradient(at 41% 38%, hsla(24, 95%, 52%, 1) 0px, transparent 50%)) border-box,
+    var(--gradient-five, radial-gradient(at 86% 85%, hsla(18, 90%, 45%, 1) 0px, transparent 50%)) border-box,
+    var(--gradient-six, radial-gradient(at 82% 18%, hsla(30, 95%, 55%, 1) 0px, transparent 50%)) border-box,
+    var(--gradient-seven, radial-gradient(at 51% 4%, hsla(24, 90%, 54%, 1) 0px, transparent 50%)) border-box,
+    var(--gradient-base, linear-gradient(#f48120 0 100%)) border-box;
+
+  opacity: calc((var(--edge-proximity) - var(--color-sensitivity)) / (100 - var(--color-sensitivity)));
+
+  mask-image:
+    conic-gradient(
+      from var(--cursor-angle) at center,
+      black calc(var(--cone-spread) * 1%),
+      transparent calc((var(--cone-spread) + 15) * 1%),
+      transparent calc((100 - var(--cone-spread) - 15) * 1%),
+      black calc((100 - var(--cone-spread)) * 1%)
+    );
+  -webkit-mask-image:
+    conic-gradient(
+      from var(--cursor-angle) at center,
+      black calc(var(--cone-spread) * 1%),
+      transparent calc((var(--cone-spread) + 15) * 1%),
+      transparent calc((100 - var(--cone-spread) - 15) * 1%),
+      black calc((100 - var(--cone-spread)) * 1%)
+    );
+}
+
+/* Color mesh-gradient background near edges */
+.border-glow-card::after {
+  border: 1px solid transparent;
+  background:
+    var(--gradient-one, radial-gradient(at 80% 55%, hsla(24, 100%, 50%, 1) 0px, transparent 50%)) padding-box,
+    var(--gradient-two, radial-gradient(at 69% 34%, hsla(12, 100%, 40%, 1) 0px, transparent 50%)) padding-box,
+    var(--gradient-three, radial-gradient(at 8% 6%, hsla(38, 100%, 60%, 1) 0px, transparent 50%)) padding-box,
+    var(--gradient-four, radial-gradient(at 41% 38%, hsla(24, 100%, 50%, 1) 0px, transparent 50%)) padding-box,
+    var(--gradient-five, radial-gradient(at 86% 85%, hsla(18, 90%, 45%, 1) 0px, transparent 50%)) padding-box,
+    var(--gradient-six, radial-gradient(at 82% 18%, hsla(30, 95%, 55%, 1) 0px, transparent 50%)) padding-box,
+    var(--gradient-seven, radial-gradient(at 51% 4%, hsla(24, 90%, 54%, 1) 0px, transparent 50%)) padding-box,
+    var(--gradient-base, linear-gradient(#f48120 0 100%)) padding-box;
+
+  mask-image:
+    linear-gradient(to bottom, black, black),
+    radial-gradient(ellipse at 50% 50%, black 40%, transparent 65%),
+    radial-gradient(ellipse at 66% 66%, black 5%, transparent 40%),
+    radial-gradient(ellipse at 33% 33%, black 5%, transparent 40%),
+    radial-gradient(ellipse at 66% 33%, black 5%, transparent 40%),
+    radial-gradient(ellipse at 33% 66%, black 5%, transparent 40%),
+    conic-gradient(from var(--cursor-angle) at center, transparent 5%, black 15%, black 85%, transparent 95%);
+  -webkit-mask-image:
+    linear-gradient(to bottom, black, black),
+    radial-gradient(ellipse at 50% 50%, black 40%, transparent 65%),
+    radial-gradient(ellipse at 66% 66%, black 5%, transparent 40%),
+    radial-gradient(ellipse at 33% 33%, black 5%, transparent 40%),
+    radial-gradient(ellipse at 66% 33%, black 5%, transparent 40%),
+    radial-gradient(ellipse at 33% 66%, black 5%, transparent 40%),
+    conic-gradient(from var(--cursor-angle) at center, transparent 5%, black 15%, black 85%, transparent 95%);
+
+  mask-composite: xor;
+  -webkit-mask-composite: xor;
+  opacity: calc(var(--fill-opacity, 0.5) * (var(--edge-proximity) - var(--color-sensitivity)) / (100 - var(--color-sensitivity)));
+  mix-blend-mode: soft-light;
+}
+
+/* Outer glowing halo layer */
+.border-glow-card > .edge-light {
+  inset: calc(var(--glow-padding) * -1);
+  pointer-events: none;
+  z-index: 1;
+
+  mask-image:
+    conic-gradient(
+      from var(--cursor-angle) at center, black 2.5%, transparent 10%, transparent 90%, black 97.5%
+    );
+  -webkit-mask-image:
+    conic-gradient(
+      from var(--cursor-angle) at center, black 2.5%, transparent 10%, transparent 90%, black 97.5%
+    );
+
+  opacity: calc((var(--edge-proximity) - var(--edge-sensitivity)) / (100 - var(--edge-sensitivity)));
+  mix-blend-mode: plus-lighter;
+}
+
+.border-glow-card > .edge-light::before {
+  content: "";
+  position: absolute;
+  inset: var(--glow-padding);
+  border-radius: inherit;
+  box-shadow:
+    inset 0 0 0 1px var(--glow-color, hsl(24deg 90% 54% / 100%)),
+    inset 0 0 1px 0 var(--glow-color-60, hsl(24deg 90% 54% / 60%)),
+    inset 0 0 3px 0 var(--glow-color-50, hsl(24deg 90% 54% / 50%)),
+    inset 0 0 6px 0 var(--glow-color-40, hsl(24deg 90% 54% / 40%)),
+    inset 0 0 15px 0 var(--glow-color-30, hsl(24deg 90% 54% / 30%)),
+    inset 0 0 25px 2px var(--glow-color-20, hsl(24deg 90% 54% / 20%)),
+    inset 0 0 50px 2px var(--glow-color-10, hsl(24deg 90% 54% / 10%)),
+    0 0 1px 0 var(--glow-color-60, hsl(24deg 90% 54% / 60%)),
+    0 0 3px 0 var(--glow-color-50, hsl(24deg 90% 54% / 50%)),
+    0 0 6px 0 var(--glow-color-40, hsl(24deg 90% 54% / 40%)),
+    0 0 15px 0 var(--glow-color-30, hsl(24deg 90% 54% / 30%)),
+    0 0 25px 2px var(--glow-color-20, hsl(24deg 90% 54% / 20%)),
+    0 0 50px 2px var(--glow-color-10, hsl(24deg 90% 54% / 10%));
+}
+
+.border-glow-inner {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+  z-index: 10;
+  border-radius: calc(var(--border-radius) - 1px);
+  background: var(--card-bg, #0a0f1d);
+  height: 100%;
+  width: 100%;
+}
+
+/* --- High-Tech Cinematic Card Swap System (React Bits) --- */
+.card-swap-container {
+  position: relative;
+  perspective: 1200px;
+  overflow: visible;
+}
+
+.card-swap-inner-card {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  border-radius: 2rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(2, 6, 23, 0.45);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  box-shadow: 
+    0 10px 30px -10px rgba(0, 0, 0, 0.5),
+    0 30px 60px rgba(0, 0, 10, 0.5),
+    inset 0 1px 1px rgba(255, 255, 255, 0.1);
+  transform-style: preserve-3d;
+  will-change: transform;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  cursor: pointer;
+  padding: 2.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: border-color 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.card-swap-inner-card:hover {
+  border-color: rgba(244, 129, 32, 0.35);
+  box-shadow: 
+    0 0 30px rgba(244, 129, 32, 0.08),
+    0 30px 60px rgba(0, 0, 0, 0.7),
+    inset 0 1px 1px rgba(255, 255, 255, 0.15);
+}
+
+@media (max-width: 768px) {
+  .card-swap-container {
+    transform: scale(0.85);
+  }
+}
+
+@media (max-width: 480px) {
+  .card-swap-container {
+    transform: scale(0.7);
+  }
+}
+
+/* --- High-Tech Cinematic Flowing Menu (React Bits) --- */
+.flowing-menu-wrap {
+  width: 100%;
+  overflow: visible;
+}
+
+.flowing-menu {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+}
+
+.flowing-menu__item {
+  position: relative;
+  overflow: hidden;
+}
+
+.flowing-menu__item-link {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  position: relative;
+  cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap;
+  font-weight: 850;
+  width: 100%;
+  transition: padding-left 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.flowing-marquee {
+  position: absolute;
+  top: 0;
+  left: 0;
+  overflow: hidden;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  transform: translate3d(0, 101%, 0);
+  display: flex;
+  align-items: center;
+}
+
+.flowing-marquee__inner-wrap {
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+}
+
+.flowing-marquee__inner {
+  display: flex;
+  align-items: center;
+  position: relative;
+  height: 100%;
+  width: fit-content;
+  will-change: transform;
+}
+
+.flowing-marquee__part {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.flowing-marquee span {
+  white-space: nowrap;
+  letter-spacing: -0.04em;
+  font-weight: 800;
+  line-height: 1;
+  padding: 0 2vw;
+}
+
+.flowing-marquee__img {
+  width: 140px;
+  height: 60px;
+  margin: 0 1.5vw;
+  border-radius: 9999px;
+  background-size: cover;
+  background-position: 50% 50%;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+
+
+

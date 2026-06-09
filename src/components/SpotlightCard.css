@@ -1,0 +1,70 @@
+.card-spotlight {
+  position: relative;
+  border-radius: 1.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  background-color: #0f172a; /* deep slate bg-slate-900 */
+  padding: 1.25rem; /* mobile-optimal padding */
+  overflow: hidden;
+  --mouse-x: 50%;
+  --mouse-y: 50%;
+  --spotlight-color: rgba(244, 129, 32, 0.15);
+  transition: border-color 0.4s ease, box-shadow 0.4s ease;
+}
+
+@media (min-width: 640px) {
+  .card-spotlight {
+    padding: 1.5rem; /* tablet padding */
+  }
+}
+
+@media (min-width: 1024px) {
+  .card-spotlight {
+    padding: 2rem; /* desktop padding */
+  }
+}
+
+/* Subtle blueprint-style gridlines pattern in card background */
+.card-spotlight::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: 
+    linear-gradient(rgba(244, 129, 32, 0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(244, 129, 32, 0.02) 1px, transparent 1px);
+  background-size: 20px 20px;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.25;
+  transition: opacity 0.5s ease;
+}
+
+/* Hover-activated radial spotlight gradient */
+.card-spotlight::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: radial-gradient(circle 240px at var(--mouse-x) var(--mouse-y), var(--spotlight-color), transparent 80%);
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* On hover, increase opacity of the spotlight and enhance blueprint grid prominence */
+.card-spotlight:hover::before,
+.card-spotlight:focus-within::before {
+  opacity: 1;
+}
+
+.card-spotlight:hover::after {
+  opacity: 0.9;
+}
+
+/* Custom premium hover borders and subtle safety glow */
+.card-spotlight:hover {
+  border-color: rgba(244, 129, 32, 0.3);
+  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.7), 0 0 20px rgba(244, 129, 32, 0.05);
+}

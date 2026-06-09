@@ -15,6 +15,8 @@ import {
 } from 'lucide-react';
 import { PageRoute } from '../types';
 import { AdminPortal } from '../components/AdminPortal';
+import { CinematicPhotoStack } from '../components/CinematicPhotoStack';
+import { useTranslation } from '../LanguageContext';
 
 const FAQ_ITEMS = [
   {
@@ -38,9 +40,11 @@ const FAQ_ITEMS = [
 interface CorporateViewProps {
   initialSubView?: 'about' | 'contact';
   onNavigate: (page: PageRoute) => void;
+  onOpenStepper?: () => void;
 }
 
-export function CorporateView({ initialSubView = 'about', onNavigate }: CorporateViewProps) {
+export function CorporateView({ initialSubView = 'about', onNavigate, onOpenStepper }: CorporateViewProps) {
+  const { t } = useTranslation();
   const [subView, setSubView] = useState<'about' | 'contact'>(initialSubView);
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(null);
 
@@ -171,6 +175,29 @@ export function CorporateView({ initialSubView = 'about', onNavigate }: Corporat
               </div>
             </div>
 
+            {/* Immersive Photo Field Stack Section */}
+            <div className="border-t border-white/5 pt-12">
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <div className="lg:col-span-5 space-y-6">
+                  <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/20 select-none">
+                    <span className="w-1.5 h-1.5 rounded-full bg-amber-500 animate-ping" />
+                    <span className="text-amber-500 font-mono text-[9px] font-extrabold tracking-[0.25em] uppercase">
+                      {t("RECENT DEPLOYMENTS & EVENTS")}
+                    </span>
+                  </div>
+                  <h3 className="text-3xl sm:text-4xl font-display font-black text-white uppercase tracking-tight">
+                    {t("On-Field Record Deck")}
+                  </h3>
+                  <p className="text-sm sm:text-base text-slate-300 leading-relaxed font-sans font-light">
+                    {t("Sentra is actively present at critical forums, engineering institutions, and on-field diagnostics across India. Grab, swipe, or drag cards in the interactive photo stack here to cycle through and verify our secure field-testing operations.")}
+                  </p>
+                </div>
+                <div className="lg:col-span-7">
+                  <CinematicPhotoStack />
+                </div>
+              </div>
+            </div>
+
             {/* SECURE EXECUTIVE NODE MATRIX */}
             <div className="pt-12 border-t border-white/5">
               <AdminPortal />
@@ -225,7 +252,7 @@ export function CorporateView({ initialSubView = 'about', onNavigate }: Corporat
             initial={{ opacity: 0, y: 15 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -15 }}
-            className="max-w-xl mx-auto glass-panel p-8 border border-white/10 rounded-[2.5rem] bg-[#05080c]/90 shadow-[0_30px_70px_rgba(0,0,0,0.85)] relative overflow-hidden"
+            className="max-w-xl mx-auto glass-panel p-8 border border-white/10 rounded-[2.5rem] relative overflow-hidden"
           >
             <div className="absolute top-0 right-0 p-5 font-mono text-[9px] text-white/20 uppercase font-black">Ref: Secure Connection Active</div>
             
@@ -253,6 +280,24 @@ export function CorporateView({ initialSubView = 'about', onNavigate }: Corporat
             ) : (
               <form onSubmit={handleFormSubmit} className="space-y-6">
                 
+                {onOpenStepper && (
+                  <div className="p-4 bg-slate-950/60 border border-amber-500/20 hover:border-amber-500/40 rounded-2xl flex flex-col items-center gap-1.5 mb-6 text-center transition-all">
+                    <div>
+                      <span className="text-[8px] font-mono tracking-widest text-amber-500 font-extrabold uppercase bg-amber-500/10 px-2 py-0.5 rounded-full">New Cognitive Hub</span>
+                    </div>
+                    <p className="text-[10px] font-mono text-slate-300 max-w-sm leading-relaxed">
+                      Prefer a guided pipeline? Connect with us via our branching interactive stepper to configure resources automatically.
+                    </p>
+                    <button
+                      type="button"
+                      onClick={onOpenStepper}
+                      className="mt-1 w-full py-2 bg-gradient-to-r from-amber-500 to-amber-400 text-slate-950 text-xs font-mono font-bold uppercase tracking-widest rounded-xl hover:scale-[1.01] active:scale-[0.99] transition-all cursor-pointer select-none"
+                    >
+                      ⚡ Launch Interactive Stepper
+                    </button>
+                  </div>
+                )}
+                
                 <div className="space-y-1">
                   <label className="text-xs font-mono text-slate-400 uppercase tracking-widest block font-bold">Representative Full Name</label>
                   <input
@@ -261,7 +306,7 @@ export function CorporateView({ initialSubView = 'about', onNavigate }: Corporat
                     value={formData.name}
                     onChange={(e) => setFormData({...formData, name: e.target.value})}
                     placeholder="E.g. Dr. Anil Kumar, Lead Structural Engineer"
-                    className="w-full bg-black/60 border border-white/5 focus:border-[#00f0ff]/40 rounded-xl px-4 py-3 text-sm text-white focus:outline-none placeholder-white/20 font-sans font-light"
+                    className="w-full bg-white/[0.02] border border-white/10 backdrop-blur-md focus:border-[#00f0ff]/40 rounded-xl px-4 py-3 text-sm text-white focus:outline-none placeholder-white/20 font-sans font-light"
                   />
                 </div>
 
@@ -273,7 +318,7 @@ export function CorporateView({ initialSubView = 'about', onNavigate }: Corporat
                     value={formData.email}
                     onChange={(e) => setFormData({...formData, email: e.target.value})}
                     placeholder="representative@corporation.com"
-                    className="w-full bg-black/60 border border-white/5 focus:border-[#00f0ff]/40 rounded-xl px-4 py-3 text-sm text-white focus:outline-none placeholder-white/20 font-sans font-light"
+                    className="w-full bg-white/[0.02] border border-white/10 backdrop-blur-md focus:border-[#00f0ff]/40 rounded-xl px-4 py-3 text-sm text-white focus:outline-none placeholder-white/20 font-sans font-light"
                   />
                 </div>
 
@@ -282,7 +327,7 @@ export function CorporateView({ initialSubView = 'about', onNavigate }: Corporat
                   <select
                     value={formData.sector}
                     onChange={(e) => setFormData({...formData, sector: e.target.value})}
-                    className="w-full bg-black/60 border border-white/5 focus:border-[#00f0ff]/40 rounded-xl px-4 py-3 text-xs text-white/70 focus:outline-none font-mono"
+                    className="w-full bg-white/[0.02] border border-white/10 backdrop-blur-md focus:border-[#00f0ff]/40 rounded-xl px-4 py-3 text-xs text-white/70 focus:outline-none font-mono"
                   >
                     <option value="railways">01 // Indian Railways & Tunnels</option>
                     <option value="bridges">02 // Deep Water Spans & Crossings</option>
@@ -299,7 +344,7 @@ export function CorporateView({ initialSubView = 'about', onNavigate }: Corporat
                     value={formData.message}
                     onChange={(e) => setFormData({...formData, message: e.target.value})}
                     placeholder="Describe specific structural targets, span length statistics, and required sensing classes..."
-                    className="w-full bg-black/60 border border-white/5 focus:border-[#00f0ff]/40 rounded-xl px-4 py-3 text-sm text-white focus:outline-none placeholder-white/20 font-sans font-light resize-none leading-relaxed"
+                    className="w-full bg-white/[0.02] border border-white/10 backdrop-blur-md focus:border-[#00f0ff]/40 rounded-xl px-4 py-3 text-sm text-white focus:outline-none placeholder-white/20 font-sans font-light resize-none leading-relaxed"
                   />
                 </div>
 

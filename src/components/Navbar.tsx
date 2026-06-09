@@ -19,9 +19,18 @@ import {
   BookOpen,
   FileText,
   Clock,
-  Phone
+  Phone,
+  Radio,
+  Server,
+  Zap,
+  ArrowRight,
+  Sun,
+  Moon
 } from 'lucide-react';
 import { PageRoute } from '../types';
+import { useTheme } from '../ThemeContext';
+import { ThemeToggle } from './ThemeToggle';
+import { useTranslation } from '../LanguageContext';
 
 interface NavbarProps {
   currentPage: PageRoute;
@@ -97,8 +106,8 @@ const PRODUCTS_CATEGORIES = [
 const CASE_STUDIES_ITEMS = [
   {
     route: 'case-studies/bridgepulse' as PageRoute,
-    title: 'BridgePulse AI & Drone System',
-    desc: 'Drone-powered photogrammetry and mesh data tracking absolute crack depth, width, and rust overlays across Andhra Pradesh.'
+    title: 'BridgePulse Drone System',
+    desc: 'Drone-powered photogrammetry and mesh data tracking absolute crack depth, width, and rust overlays.'
   },
   {
     route: 'case-studies' as PageRoute,
@@ -108,9 +117,44 @@ const CASE_STUDIES_ITEMS = [
 ];
 
 export function Navbar({ currentPage, onNavigate }: NavbarProps) {
+  const { theme } = useTheme();
+  const { language, setLanguage, t } = useTranslation();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [activeDropdown, setActiveDropdown] = useState<'solutions' | 'products' | 'studies' | 'corporate' | null>(null);
+  const [currentTime, setCurrentTime] = useState('');
   const timeoutRef = useRef<NodeJS.Timeout | null>(null);
+
+  const [isLangOpen, setIsLangOpen] = useState(false);
+  const langRef = useRef<HTMLDivElement>(null);
+
+  // Close language dropdown if clicked outside
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (langRef.current && !langRef.current.contains(event.target as Node)) {
+        setIsLangOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, []);
+
+  // Sync Live UTC clock in Navbar
+  useEffect(() => {
+    const updateTime = () => {
+      const now = new Date();
+      setCurrentTime(
+        now.getUTCFullYear() + '-' + 
+        String(now.getUTCMonth()+1).padStart(2, '0') + '-' + 
+        String(now.getUTCDate()).padStart(2, '0') + ' ' + 
+        String(now.getUTCHours()).padStart(2, '0') + ':' + 
+        String(now.getUTCMinutes()).padStart(2, '0') + ':' + 
+        String(now.getUTCSeconds()).padStart(2, '0') + ' UTC'
+      );
+    };
+    updateTime();
+    const interval = setInterval(updateTime, 1000);
+    return () => clearInterval(interval);
+  }, []);
 
   const handleMouseEnter = (menu: 'solutions' | 'products' | 'studies' | 'corporate') => {
     if (timeoutRef.current) clearTimeout(timeoutRef.current);
@@ -137,49 +181,72 @@ export function Navbar({ currentPage, onNavigate }: NavbarProps) {
 
   return (
     <nav className="fixed top-6 left-0 right-0 z-[100] px-4 md:px-8">
+      {/* Premium Glassmorphic Container with clean theme compatibility */}
       <div 
-        className="max-w-7xl mx-auto bg-slate-950/60 backdrop-blur-md rounded-[2rem] px-5 py-3 md:px-8 border border-slate-800/80 flex justify-between items-center relative shadow-[0_20px_50px_rgba(0,0,0,0.85)]"
+        className={`max-w-7xl mx-auto rounded-[2rem] px-5 py-3 md:px-8 border flex justify-between items-center relative transition-all duration-300 z-[100] ${
+          theme === 'light' 
+            ? 'bg-white/85 border-slate-200/90 shadow-[0_15px_40px_rgba(30,41,59,0.08)] text-slate-800' 
+            : 'bg-slate-950/45 border-white/10 shadow-[0_25px_60px_rgba(0,0,0,0.85)] text-slate-300'
+        } backdrop-blur-2xl`}
         onMouseLeave={handleMouseLeave}
       >
-        <div className="absolute inset-0 bg-gradient-to-r from-amber-500/3 to-transparent pointer-events-none rounded-[2rem]" />
+        <div className={`absolute inset-0 pointer-events-none rounded-[2rem] bg-gradient-to-r ${
+          theme === 'light' ? 'from-amber-500/[0.02] to-slate-500/[0.01]' : 'from-amber-500/5 via-transparent to-white/2'
+        }`} />
 
-        {/* Brand logo & Secure pulse indicator */}
+        {/* Brand logo & Secure active indicator */}
         <div className="flex items-center gap-6 relative z-10">
           <button 
+            type="button"
             onClick={() => navigateTo('home')}
-            className="flex items-center gap-3 FocusOutline cursor-pointer text-left focus:outline-none"
+            className="flex items-center gap-3 cursor-pointer text-left focus:outline-none group"
             aria-label="Sentra Home"
           >
-            <div className="w-10 h-10 bg-amber-600 rounded-xl flex items-center justify-center relative shadow-[0_0_20px_rgba(245,158,11,0.35)] transition-transform hover:scale-105">
+            <div className="w-10 h-10 bg-amber-600 rounded-xl flex items-center justify-center relative shadow-[0_0_20px_rgba(245,158,11,0.35)] transition-transform group-hover:scale-105">
               <Layers className="w-6 h-6 text-white" />
             </div>
             <div className="flex flex-col">
-              <span className="text-xl font-display font-black tracking-tight uppercase leading-none text-white font-extrabold flex items-center gap-1.5">
+              <span className={`text-xl font-display font-black tracking-tight uppercase leading-none font-extrabold flex items-center gap-1.5 ${
+                theme === 'light' ? 'text-slate-900' : 'text-white'
+              }`}>
                 Sentra
               </span>
-              <span className="text-xs font-mono tracking-[0.15em] text-amber-500/95 uppercase leading-none mt-1 font-semibold">
-                A Clove Technologies Platform
+              <span className={`text-xs font-mono tracking-[0.14em] uppercase leading-none mt-1 font-semibold ${
+                theme === 'light' ? 'text-amber-600/90' : 'text-amber-500/90'
+              }`}>
+                {t("A Clove Technologies Platform")}
               </span>
             </div>
           </button>
           
-          {/* Active indicator */}
-          <div className="hidden lg:flex items-center gap-2 px-4 border-l border-slate-800">
+          {/* Active status indicator */}
+          <div className={`hidden lg:flex items-center gap-2 px-4 border-l ${
+            theme === 'light' ? 'border-slate-200' : 'border-white/10'
+          }`}>
             <span className="inline-block w-2.5 h-2.5 rounded-full bg-amber-500 shadow-[0_0_12px_#f59e0b] animate-pulse shrink-0" />
-            <span className="text-xs font-mono uppercase tracking-[0.1em] text-amber-500/80 font-bold font-medium">
-              SECURE MONITORING NETWORK / ONLINE
+            <span className={`text-xs font-mono uppercase tracking-[0.1em] font-bold ${
+              theme === 'light' ? 'text-amber-700' : 'text-amber-500/80'
+            }`}>
+              {t("Monitoring Active")}
             </span>
           </div>
         </div>
 
         {/* Desktop Navigation Link Cluster */}
-        <div className="hidden md:flex items-center gap-8 text-[9.5px] font-mono uppercase tracking-[0.25em] text-slate-300 relative z-10">
+        <div className={`hidden md:flex items-center gap-8 text-[9.5px] font-mono uppercase tracking-[0.25em] relative z-10 ${
+          theme === 'light' ? 'text-slate-600' : 'text-slate-300'
+        }`}>
           
           <button
+            type="button"
             onClick={() => navigateTo('home')}
-            className={`transition-all relative py-2 cursor-pointer focus:outline-none ${currentPage === 'home' ? 'text-amber-500 font-bold' : 'text-slate-300 hover:text-amber-500'}`}
+            className={`transition-all relative py-2 cursor-pointer focus:outline-none ${
+              currentPage === 'home' 
+                ? (theme === 'light' ? 'text-amber-700 font-bold' : 'text-amber-500 font-bold') 
+                : (theme === 'light' ? 'text-slate-600 hover:text-amber-600' : 'text-slate-300 hover:text-amber-500')
+            }`}
           >
-            Home
+            {t("Home")}
             {currentPage === 'home' && (
               <motion.span layoutId="nav-glow-indicator" className="absolute -bottom-1 left-0 right-0 h-[1.5px] bg-amber-500 shadow-[0_0_10px_#f59e0b]" />
             )}
@@ -191,9 +258,14 @@ export function Navbar({ currentPage, onNavigate }: NavbarProps) {
             onMouseEnter={() => handleMouseEnter('solutions')}
           >
             <button
-              className={`transition-all py-2 flex items-center gap-1.5 cursor-pointer focus:outline-none ${currentPage.startsWith('solutions/') ? 'text-amber-500 font-bold animate-pulse' : 'text-slate-300 hover:text-amber-500'}`}
+              type="button"
+              className={`transition-all py-2 flex items-center gap-1.5 cursor-pointer focus:outline-none ${
+                currentPage.startsWith('solutions/') 
+                  ? (theme === 'light' ? 'text-amber-700 font-bold' : 'text-amber-500 font-bold') 
+                  : (theme === 'light' ? 'text-slate-600 hover:text-amber-600' : 'text-slate-300 hover:text-amber-500')
+              }`}
             >
-              <span>Solutions</span>
+              <span>{t("Solutions")}</span>
               <ChevronDown className="w-3.5 h-3.5 opacity-60 transition-transform group-hover:rotate-180" />
             </button>
             
@@ -204,13 +276,21 @@ export function Navbar({ currentPage, onNavigate }: NavbarProps) {
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   exit={{ opacity: 0, y: 10, scale: 0.98 }}
                   transition={{ type: 'spring', stiffness: 120, damping: 20 }}
-                  className="absolute left-1/2 -translate-x-[40%] top-full mt-4 w-[580px] bg-slate-950/95 border border-slate-800 rounded-2xl p-6 shadow-[0_30px_70px_rgba(0,0,0,0.95)] backdrop-blur-3xl"
+                  className={`absolute left-1/2 -translate-x-[40%] top-full mt-4 w-[580px] border rounded-2xl p-6 backdrop-blur-3xl shadow-xl ${
+                    theme === 'light' 
+                      ? 'bg-white/95 border-slate-200/80 shadow-[0_20px_50px_rgba(0,0,0,0.06)] text-slate-800' 
+                      : 'bg-slate-950/95 border-white/10 shadow-[0_30px_70px_rgba(0,0,0,0.95)] text-slate-300'
+                  }`}
                 >
-                  <div className="absolute top-0 left-12 w-4 h-4 bg-slate-950 border-t border-l border-slate-800 -translate-y-2 rotate-45" />
+                  <div className={`absolute top-0 left-12 w-4 h-4 border-t border-l -translate-y-2 rotate-45 ${
+                    theme === 'light' ? 'bg-white border-slate-200/80' : 'bg-slate-950 border-white/10'
+                  }`} />
                   
-                  <div className="mb-4 pb-2 border-b border-slate-800 flex justify-between items-center gap-2">
-                    <span className="text-xs tracking-widest text-slate-400 font-bold block">🧭 SOLUTIONS DEPLOYMENT REGISTRY</span>
-                    <span className="text-xs text-amber-500 font-mono bg-amber-500/15 px-2 py-0.5 rounded font-bold shrink-0">7 ACTIVE MODULES</span>
+                  <div className={`mb-4 pb-2 border-b flex justify-between items-center gap-2 ${
+                    theme === 'light' ? 'border-slate-100' : 'border-white/15'
+                  }`}>
+                    <span className={`text-xs tracking-widest font-bold block ${theme === 'light' ? 'text-slate-400' : 'text-slate-400'}`}>🧭 Structural Solutions Portfolio</span>
+                    <span className="text-xs text-amber-600 font-mono bg-amber-500/10 px-2 py-0.5 rounded font-bold shrink-0">7 Solutions</span>
                   </div>
 
                   <div className="grid grid-cols-2 gap-4 max-h-[380px] overflow-y-auto pr-1">
@@ -218,20 +298,31 @@ export function Navbar({ currentPage, onNavigate }: NavbarProps) {
                       const IconComponent = item.icon;
                       return (
                         <button
+                          type="button"
                           key={item.id}
                           onClick={() => navigateTo(item.route)}
-                          className="group/item flex flex-col gap-1.5 p-3 rounded-xl border border-transparent hover:border-slate-800 hover:bg-slate-900/40 text-left transition-all cursor-pointer"
+                          className={`group/item flex flex-col gap-1.5 p-3 rounded-xl border text-left transition-all cursor-pointer ${
+                            theme === 'light' 
+                              ? 'border-transparent hover:border-slate-100 hover:bg-slate-50' 
+                              : 'border-transparent hover:border-white/10 hover:bg-white/5'
+                          }`}
                         >
                           <div className="flex items-center gap-2.5">
-                            <div className="w-7 h-7 rounded-lg bg-slate-900/50 flex items-center justify-center border border-slate-800 group-hover/item:border-amber-500/30 transition-all">
-                              <IconComponent className="w-4 h-4 text-amber-500" />
+                            <div className={`w-7 h-7 rounded-lg flex items-center justify-center border transition-all ${
+                              theme === 'light' ? 'bg-slate-100 border-slate-200 group-hover/item:border-amber-500/30' : 'bg-slate-900/50 border-white/10 group-hover/item:border-amber-500/30'
+                            }`}>
+                              <IconComponent className="w-4 h-4 text-amber-600 dark:text-amber-500" />
                             </div>
-                            <span className="text-[10px] text-white/90 font-bold tracking-wide uppercase group-hover/item:text-amber-500 transition-colors">
-                              {item.title}
+                            <span className={`text-[10px] font-bold tracking-wide uppercase transition-colors ${
+                              theme === 'light' ? 'text-slate-800 group-hover/item:text-amber-600' : 'text-white/90 group-hover/item:text-amber-500'
+                            }`}>
+                              {t(item.title)}
                             </span>
                           </div>
-                          <p className="text-[9.5px] leading-relaxed text-slate-400 font-sans lowercase first-letter:uppercase normal-case tracking-normal">
-                            {item.desc}
+                          <p className={`text-[9.5px] leading-relaxed font-sans normal-case tracking-normal ${
+                            theme === 'light' ? 'text-slate-500' : 'text-slate-400'
+                          }`}>
+                            {t(item.desc)}
                           </p>
                         </button>
                       );
@@ -248,10 +339,15 @@ export function Navbar({ currentPage, onNavigate }: NavbarProps) {
             onMouseEnter={() => handleMouseEnter('products')}
           >
             <button
+              type="button"
               onClick={() => navigateTo('products')}
-              className={`transition-all py-2 flex items-center gap-1.5 cursor-pointer focus:outline-none ${currentPage === 'products' ? 'text-amber-500 font-bold' : 'text-slate-300 hover:text-amber-500'}`}
+              className={`transition-all py-2 flex items-center gap-1.5 cursor-pointer focus:outline-none ${
+                currentPage === 'products' 
+                  ? (theme === 'light' ? 'text-amber-700 font-bold' : 'text-amber-500 font-bold') 
+                  : (theme === 'light' ? 'text-slate-600 hover:text-amber-600' : 'text-slate-300 hover:text-amber-500')
+              }`}
             >
-              <span>Products</span>
+              <span>{t("Products")}</span>
               <ChevronDown className="w-3.5 h-3.5 opacity-60" />
             </button>
 
@@ -262,31 +358,48 @@ export function Navbar({ currentPage, onNavigate }: NavbarProps) {
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   exit={{ opacity: 0, y: 10, scale: 0.98 }}
                   transition={{ type: 'spring', stiffness: 120, damping: 20 }}
-                  className="absolute left-1/2 -translate-x-1/2 top-full mt-4 w-[380px] bg-slate-950/95 border border-slate-800 rounded-2xl p-5 shadow-[0_30px_70px_rgba(0,0,0,0.95)] backdrop-blur-3xl"
+                  className={`absolute left-1/2 -translate-x-1/2 top-full mt-4 w-[380px] border rounded-2xl p-5 backdrop-blur-3xl shadow-xl ${
+                    theme === 'light' 
+                      ? 'bg-white/95 border-slate-200/80 shadow-[0_20px_50px_rgba(0,0,0,0.06)] text-slate-800' 
+                      : 'bg-slate-950/95 border-white/10 shadow-[0_30px_70px_rgba(0,0,0,0.95)] text-slate-300'
+                  }`}
                 >
-                  <div className="absolute top-0 left-1/2 -translate-x-1/2 w-4 h-4 bg-slate-950 border-t border-l border-slate-800 -translate-y-2 rotate-45" />
+                  <div className={`absolute top-0 left-1/2 -translate-x-1/2 w-4 h-4 border-t border-l -translate-y-2 rotate-45 ${
+                    theme === 'light' ? 'bg-white border-slate-200/80' : 'bg-slate-950 border-white/10'
+                  }`} />
 
-                  <div className="mb-3 pb-2 border-b border-slate-800 flex justify-between items-center gap-2">
-                    <span className="text-xs tracking-widest text-slate-400 font-bold block">⚙️ HARDWARE MATRIX HARDWARE</span>
-                    <span className="text-xs text-amber-500 font-mono bg-amber-500/15 px-2 py-0.5 rounded font-bold hover:underline cursor-pointer shrink-0" onClick={() => navigateTo('products')}>PORTFOLIO</span>
+                  <div className={`mb-3 pb-2 border-b flex justify-between items-center gap-2 ${
+                    theme === 'light' ? 'border-slate-100' : 'border-white/15'
+                  }`}>
+                    <span className="text-xs tracking-widest text-slate-400 font-bold block">⚙️ Sensors & Gateways</span>
+                    <span className="text-xs text-amber-600 font-mono bg-amber-500/15 px-2 py-0.5 rounded font-bold hover:underline cursor-pointer shrink-0" onClick={() => navigateTo('products')}>PORTFOLIO</span>
                   </div>
 
                   <div className="space-y-2">
                     {PRODUCTS_CATEGORIES.map((cat) => (
                       <button
+                        type="button"
                         key={cat.id}
                         onClick={() => navigateTo('products')}
-                        className="w-full text-left p-2.5 rounded-xl border border-transparent hover:border-slate-800 hover:bg-slate-900/40 flex items-center justify-between group/item cursor-pointer"
+                        className={`w-full text-left p-2.5 rounded-xl border flex items-center justify-between group/item cursor-pointer ${
+                          theme === 'light' 
+                            ? 'border-transparent hover:border-slate-100 hover:bg-slate-50' 
+                            : 'border-transparent hover:border-white/10 hover:bg-white/5'
+                        }`}
                       >
                         <div className="space-y-0.5">
-                          <span className="text-[10px] text-white/80 font-bold tracking-wide block uppercase group-hover/item:text-amber-500">
-                            {cat.name}
+                          <span className={`text-[10px] font-bold tracking-wide block uppercase ${
+                            theme === 'light' ? 'text-slate-800 group-hover/item:text-amber-600' : 'text-white/80 group-hover/item:text-amber-500'
+                          }`}>
+                            {t(cat.name)}
                           </span>
-                          <span className="text-[8.5px] font-sans text-slate-400 block normal-case font-light">
-                            {cat.desc}
+                          <span className={`text-[8.5px] font-sans block font-light ${
+                            theme === 'light' ? 'text-slate-500' : 'text-slate-400'
+                          }`}>
+                            {t(cat.desc)}
                           </span>
                         </div>
-                        <ChevronRight className="w-4.5 h-4.5 text-slate-500 group-hover/item:text-amber-500 group-hover/item:translate-x-1 transition-all" />
+                        <ChevronRight className="w-4.5 h-4.5 text-slate-400 group-hover/item:text-amber-600 group-hover/item:translate-x-1 transition-all" />
                       </button>
                     ))}
                   </div>
@@ -301,10 +414,15 @@ export function Navbar({ currentPage, onNavigate }: NavbarProps) {
             onMouseEnter={() => handleMouseEnter('studies')}
           >
             <button
+              type="button"
               onClick={() => navigateTo('case-studies')}
-              className={`transition-all py-2 flex items-center gap-1.5 cursor-pointer focus:outline-none ${currentPage.startsWith('case-studies') ? 'text-amber-500 font-bold' : 'text-slate-300 hover:text-amber-500'}`}
+              className={`transition-all py-2 flex items-center gap-1.5 cursor-pointer focus:outline-none ${
+                currentPage.startsWith('case-studies') 
+                  ? (theme === 'light' ? 'text-amber-700 font-bold' : 'text-amber-500 font-bold') 
+                  : (theme === 'light' ? 'text-slate-600 hover:text-amber-600' : 'text-slate-300 hover:text-amber-500')
+              }`}
             >
-              <span>Case Studies</span>
+              <span>{t("Case Studies")}</span>
               <ChevronDown className="w-3.5 h-3.5 opacity-60" />
             </button>
 
@@ -315,27 +433,44 @@ export function Navbar({ currentPage, onNavigate }: NavbarProps) {
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   exit={{ opacity: 0, y: 10, scale: 0.98 }}
                   transition={{ type: 'spring', stiffness: 120, damping: 20 }}
-                  className="absolute left-1/2 -translate-x-[45%] top-full mt-4 w-[460px] bg-slate-950/95 border border-slate-800 rounded-2xl p-5 shadow-[0_30px_70px_rgba(0,0,0,0.95)] backdrop-blur-3xl"
+                  className={`absolute left-1/2 -translate-x-[45%] top-full mt-4 w-[460px] border rounded-2xl p-5 backdrop-blur-3xl shadow-xl ${
+                    theme === 'light' 
+                      ? 'bg-white/95 border-slate-200/80 shadow-[0_20px_50px_rgba(0,0,0,0.06)] text-slate-800' 
+                      : 'bg-slate-950/95 border-white/10 shadow-[0_30px_70px_rgba(0,0,0,0.95)] text-slate-300'
+                  }`}
                 >
-                  <div className="absolute top-0 right-24 w-4 h-4 bg-slate-950 border-t border-l border-slate-800 -translate-y-2 rotate-45" />
+                  <div className={`absolute top-0 right-24 w-4 h-4 border-t border-l -translate-y-2 rotate-45 ${
+                    theme === 'light' ? 'bg-white border-slate-200/80' : 'bg-slate-950 border-white/10'
+                  }`} />
 
-                  <div className="mb-3 pb-2 border-b border-slate-800 flex justify-between items-center gap-2">
-                    <span className="text-xs tracking-widest text-slate-400 font-bold block">📊 ENTERPRISE VALIDATION PORTAL</span>
-                    <span className="text-xs text-amber-500 hover:underline focus:outline-none bg-amber-500/15 px-2 py-0.5 rounded font-bold cursor-pointer shrink-0" onClick={() => navigateTo('case-studies')}>ACTIVE_STUDIES</span>
+                  <div className={`mb-3 pb-2 border-b flex justify-between items-center gap-2 ${
+                    theme === 'light' ? 'border-slate-100' : 'border-white/15'
+                  }`}>
+                    <span className="text-xs tracking-widest text-slate-400 font-bold block">📊 Infrastructure Case Studies</span>
+                    <span className="text-xs text-amber-600 hover:underline focus:outline-none bg-amber-500/15 px-2 py-0.5 rounded font-bold cursor-pointer shrink-0" onClick={() => navigateTo('case-studies')}>ACTIVE_STUDIES</span>
                   </div>
 
                   <div className="space-y-3">
                     {CASE_STUDIES_ITEMS.map((study) => (
                       <button
+                        type="button"
                         key={study.route}
                         onClick={() => navigateTo(study.route)}
-                        className="w-full text-left p-3 rounded-xl border border-transparent hover:border-slate-800 hover:bg-slate-900/40 flex flex-col gap-1 group/item cursor-pointer"
+                        className={`w-full text-left p-3 rounded-xl border flex flex-col gap-1 group/item cursor-pointer ${
+                          theme === 'light' 
+                            ? 'border-transparent hover:border-slate-100 hover:bg-slate-50' 
+                            : 'border-transparent hover:border-white/10 hover:bg-white/5'
+                        }`}
                       >
-                        <span className="text-[10px] text-white/90 font-bold tracking-wide block uppercase group-hover/item:text-amber-500">
-                          {study.title}
+                        <span className={`text-[10px] font-bold tracking-wide block uppercase ${
+                          theme === 'light' ? 'text-slate-800 group-hover/item:text-amber-600' : 'text-white/90 group-hover/item:text-amber-500'
+                        }`}>
+                          {t(study.title)}
                         </span>
-                        <p className="text-[9.5px] font-sans text-slate-400 leading-relaxed font-light lowercase first-letter:uppercase normal-case tracking-normal">
-                          {study.desc}
+                        <p className={`text-[9.5px] font-sans leading-relaxed font-light ${
+                          theme === 'light' ? 'text-slate-500' : 'text-slate-400'
+                        }`}>
+                          {t(study.desc)}
                         </p>
                       </button>
                     ))}
@@ -351,10 +486,15 @@ export function Navbar({ currentPage, onNavigate }: NavbarProps) {
             onMouseEnter={() => handleMouseEnter('corporate')}
           >
             <button
+              type="button"
               onClick={() => navigateTo('about')}
-              className={`transition-all py-2 flex items-center gap-1.5 cursor-pointer focus:outline-none ${currentPage === 'about' || currentPage === 'contact' ? 'text-amber-500 font-bold' : 'text-slate-300 hover:text-amber-500'}`}
+              className={`transition-all py-2 flex items-center gap-1.5 cursor-pointer focus:outline-none ${
+                currentPage === 'about' || currentPage === 'contact' 
+                  ? (theme === 'light' ? 'text-amber-700 font-bold' : 'text-amber-500 font-bold') 
+                  : (theme === 'light' ? 'text-slate-600 hover:text-amber-600' : 'text-slate-300 hover:text-amber-500')
+              }`}
             >
-              <span>Corporate</span>
+              <span>{t("Corporate")}</span>
               <ChevronDown className="w-3.5 h-3.5 opacity-60" />
             </button>
 
@@ -365,35 +505,55 @@ export function Navbar({ currentPage, onNavigate }: NavbarProps) {
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   exit={{ opacity: 0, y: 10, scale: 0.98 }}
                   transition={{ type: 'spring', stiffness: 120, damping: 20 }}
-                  className="absolute right-0 top-full mt-4 w-[280px] bg-slate-950/95 border border-slate-800 rounded-2xl p-4 shadow-[0_30px_70px_rgba(0,0,0,0.95)] backdrop-blur-3xl"
+                  className={`absolute right-0 top-full mt-4 w-[280px] border rounded-2xl p-4 backdrop-blur-3xl shadow-xl ${
+                    theme === 'light' 
+                      ? 'bg-white/95 border-slate-200/80 shadow-[0_20px_50px_rgba(0,0,0,0.06)] text-slate-800' 
+                      : 'bg-slate-950/95 border-white/10 shadow-[0_30px_70px_rgba(0,0,0,0.95)] text-slate-300'
+                  }`}
                 >
-                  <div className="absolute top-0 right-10 w-4 h-4 bg-slate-950 border-t border-l border-slate-800 -translate-y-2 rotate-45" />
+                  <div className={`absolute top-0 right-10 w-4 h-4 border-t border-l -translate-y-2 rotate-45 ${
+                    theme === 'light' ? 'bg-white border-slate-200/80' : 'bg-slate-950 border-white/10'
+                  }`} />
 
                   <div className="space-y-1">
                     <button
+                      type="button"
                       onClick={() => navigateTo('about')}
-                      className={`w-full text-left p-2.5 rounded-xl border border-transparent hover:border-slate-800 hover:bg-slate-900/40 flex items-center justify-between group/item cursor-pointer ${currentPage === 'about' ? 'bg-slate-900/40' : ''}`}
+                      className={`w-full text-left p-2.5 rounded-xl border flex items-center justify-between group/item cursor-pointer ${
+                        currentPage === 'about' 
+                          ? (theme === 'light' ? 'bg-slate-100' : 'bg-white/10') 
+                          : 'border-transparent hover:border-slate-100 hover:bg-slate-50 dark:hover:border-white/10 dark:hover:bg-white/5'
+                      }`}
                     >
                       <div className="flex items-center gap-2">
-                        <BookOpen className="w-4 h-4 text-amber-500" />
-                        <span className="text-[10px] text-white/80 font-bold tracking-wide block uppercase group-hover/item:text-amber-500">
-                          Team Profile & FAQ
+                        <BookOpen className="w-4 h-4 text-amber-600 dark:text-amber-500" />
+                        <span className={`text-[10px] font-bold tracking-wide block uppercase ${
+                          theme === 'light' ? 'text-slate-800 group-hover/item:text-amber-600' : 'text-white/80 group-hover/item:text-amber-500'
+                        }`}>
+                          {t("About Sentra & FAQ")}
                         </span>
                       </div>
-                      <ChevronRight className="w-3.5 h-3.5 text-slate-500 group-hover/item:text-amber-500 transition-all" />
+                      <ChevronRight className="w-3.5 h-3.5 text-slate-400 group-hover/item:text-amber-600 transition-all" />
                     </button>
 
                     <button
+                      type="button"
                       onClick={() => navigateTo('contact')}
-                      className={`w-full text-left p-2.5 rounded-xl border border-transparent hover:border-slate-800 hover:bg-slate-900/40 flex items-center justify-between group/item cursor-pointer ${currentPage === 'contact' ? 'bg-slate-900/40' : ''}`}
+                      className={`w-full text-left p-2.5 rounded-xl border flex items-center justify-between group/item cursor-pointer ${
+                        currentPage === 'contact' 
+                          ? (theme === 'light' ? 'bg-slate-100' : 'bg-white/10') 
+                          : 'border-transparent hover:border-slate-100 hover:bg-slate-50 dark:hover:border-white/10 dark:hover:bg-white/5'
+                      }`}
                     >
                       <div className="flex items-center gap-2">
-                        <Mail className="w-4 h-4 text-amber-500" />
-                        <span className="text-[10px] text-white/80 font-bold tracking-wide block uppercase group-hover/item:text-amber-500">
-                          Secure Contact Node
+                        <Mail className="w-4 h-4 text-amber-600 dark:text-amber-500" />
+                        <span className={`text-[10px] font-bold tracking-wide block uppercase ${
+                          theme === 'light' ? 'text-slate-800 group-hover/item:text-amber-600' : 'text-white/80 group-hover/item:text-amber-500'
+                        }`}>
+                          {t("Contact Support")}
                         </span>
                       </div>
-                      <ChevronRight className="w-3.5 h-3.5 text-slate-500 group-hover/item:text-amber-500 transition-all" />
+                      <ChevronRight className="w-3.5 h-3.5 text-slate-400 group-hover/item:text-amber-600 transition-all" />
                     </button>
                   </div>
                 </motion.div>
@@ -401,93 +561,354 @@ export function Navbar({ currentPage, onNavigate }: NavbarProps) {
             </AnimatePresence>
           </div>
 
+          {/* HIGH POLISHED DESKTOP LANGUAGE DROPDOWN */}
+          <div className="relative shrink-0" ref={langRef}>
+            <button
+              type="button"
+              onClick={() => setIsLangOpen(!isLangOpen)}
+              className={`p-2 rounded-xl border flex items-center gap-1.5 cursor-pointer focus:outline-none transition-all duration-300 text-[10px] font-mono uppercase tracking-wider ${
+                theme === 'light' 
+                  ? 'bg-slate-50 border-slate-200 text-slate-700 hover:bg-slate-100 shadow-[0_2px_8px_rgba(0,0,0,0.02)]' 
+                  : 'bg-slate-900/40 border-white/10 text-slate-300 hover:bg-white/5 shadow-[0_2px_8px_rgba(0,0,0,0.2)]'
+              }`}
+            >
+              <Globe className="w-3.5 h-3.5 text-amber-600 dark:text-amber-500" />
+              <span>{language.toUpperCase()}</span>
+              <ChevronDown className={`w-3 h-3 opacity-60 transition-transform duration-300 ${isLangOpen ? 'rotate-180' : ''}`} />
+            </button>
+
+            <AnimatePresence>
+              {isLangOpen && (
+                <motion.div
+                  initial={{ opacity: 0, scale: 0.95, y: 10 }}
+                  animate={{ opacity: 1, scale: 1, y: 0 }}
+                  exit={{ opacity: 0, scale: 0.95, y: 10 }}
+                  transition={{ type: 'spring', stiffness: 300, damping: 25 }}
+                  className={`absolute right-0 top-full mt-3 w-[285px] border rounded-xl p-2.5 backdrop-blur-3xl shadow-xl z-50 ${
+                    theme === 'light' 
+                      ? 'bg-white/95 border-slate-200/80 shadow-[0_20px_50px_rgba(0,0,0,0.06)] text-slate-800' 
+                      : 'bg-slate-950/95 border-white/10 shadow-[0_30px_70px_rgba(0,0,0,0.95)] text-slate-300'
+                  }`}
+                >
+                  <p className="text-[7.5px] font-mono font-black uppercase text-amber-500 mb-1.5 px-1.5 tracking-widest">
+                    Select Language / क्षेत्र
+                  </p>
+                  <div className="grid grid-cols-2 gap-1 border-0">
+                    {[
+                      { code: 'en' as const, name: 'English', flag: '🇺🇸' },
+                      { code: 'es' as const, name: 'Español', flag: '🇪🇸' },
+                      { code: 'hi' as const, name: 'हिन्दी', flag: '🇮🇳' },
+                      { code: 'te' as const, name: 'తెలుగు', flag: '🇮🇳' },
+                      { code: 'ta' as const, name: 'தமிழ்', flag: '🇮🇳' },
+                      { code: 'bn' as const, name: 'বাংলা', flag: '🇮🇳' },
+                      { code: 'kn' as const, name: 'ಕನ್ನಡ', flag: '🇮🇳' },
+                      { code: 'mr' as const, name: 'मराठी', flag: '🇮🇳' }
+                    ].map((item) => (
+                      <button
+                        key={item.code}
+                        type="button"
+                        onClick={() => {
+                          setLanguage(item.code);
+                          setIsLangOpen(false);
+                        }}
+                        className={`text-left px-2 py-1.5 rounded-xl border flex items-center gap-1.5 font-bold transition-all text-[8.5px] font-mono tracking-wider cursor-pointer truncate ${
+                          language === item.code
+                            ? 'bg-amber-500/10 border-amber-500/30 text-amber-600 dark:text-amber-500 font-extrabold'
+                            : 'border-transparent hover:border-slate-100 dark:hover:border-white/10 hover:bg-slate-50 dark:hover:bg-white/5'
+                        }`}
+                      >
+                        <span className="shrink-0">{item.flag}</span>
+                        <span className="truncate">{item.name}</span>
+                      </button>
+                    ))}
+                  </div>
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </div>
+
+          {/* HIGH POLISHED DESKTOP THEME SWAPPER */}
+          <ThemeToggle />
+
         </div>
 
         {/* Mobile menu toggle action */}
-        <div className="md:hidden flex items-center gap-4 z-20">
-          <div className="flex items-center gap-1.5 bg-slate-900/50 border border-slate-800 py-1.5 px-3 rounded-full">
+        <div className="md:hidden flex items-center gap-3 z-20">
+          
+          {/* Quick theme toggler for mobile header */}
+          <ThemeToggle />
+
+          <div className={`flex items-center gap-1.5 border py-1.5 px-3 rounded-full ${
+            theme === 'light' ? 'bg-slate-100/80 border-slate-200' : 'bg-slate-900/50 border-white/10'
+          }`}>
             <span className="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse" />
-            <span className="text-xs font-mono tracking-widest text-amber-500 font-bold">ONLINE</span>
+            <span className={`text-[10px] font-mono tracking-widest font-bold ${
+              theme === 'light' ? 'text-amber-700' : 'text-amber-500'
+            }`}>ACTIVE</span>
           </div>
 
           <button 
-            className="text-white/80 hover:text-white p-1 cursor-pointer focus:outline-none" 
+            type="button"
+            className={`p-2 cursor-pointer focus:outline-none rounded-full border transition-all ${
+              theme === 'light' 
+                ? 'text-slate-800 bg-slate-100 hover:bg-slate-200 border-slate-200' 
+                : 'text-white/80 hover:text-white bg-white/5 hover:bg-white/10 border-white/5'
+            }`} 
             onClick={() => setIsMenuOpen(!isMenuOpen)}
             aria-label="Toggle Mobile Menu"
           >
-            {isMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+            {isMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
         </div>
       </div>
 
-      {/* Mobile drawer with smooth responsive lists */}
+      {/* Highly luxurious, responsive mobile drawer menu */}
       <AnimatePresence>
         {isMenuOpen && (
           <motion.div 
-            initial={{ opacity: 0, y: -20 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -20 }}
-            className="absolute left-4 right-4 mt-3 bg-slate-950/98 backdrop-blur-3xl border border-slate-800 rounded-2xl p-6 shadow-2xl z-[110] flex flex-col gap-4 text-xs font-mono uppercase tracking-widest text-left max-h-[80vh] overflow-y-auto"
+            initial={{ opacity: 0, y: -25, scale: 0.98 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -25, scale: 0.98 }}
+            transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+            className={`absolute left-4 right-4 mt-3 border rounded-[2rem] p-6 sm:p-8 shadow-xl z-[90] flex flex-col gap-6 text-xs font-mono uppercase tracking-widest text-left max-h-[82vh] overflow-y-auto ${
+              theme === 'light' 
+                ? 'bg-white/95 border-slate-200 text-slate-800 shadow-[0_25px_60px_rgba(0,0,0,0.1)]' 
+                : 'bg-slate-950/95 border-white/10 text-slate-300 shadow-[0_30px_70px_rgba(0,0,0,0.95)]'
+            }`}
           >
-            <div className="pb-2 border-b border-slate-800 font-bold text-[8px] text-slate-500 tracking-[0.2em] flex justify-between">
-              <span>SENTRA CORE RUNTIME</span>
-              <span className="text-amber-500">SECURE GATEWAY</span>
+            {/* Fine grid accent effect matching background */}
+            <div className={`absolute inset-0 opacity-[0.03] pointer-events-none rounded-[2rem] ${
+              theme === 'light' ? 'bg-slate-300' : 'bg-cyber-grid-fine'
+            }`} />
+            
+            {/* Mobile Header Block */}
+            <div className={`pb-3 border-b font-bold text-[8.5px] tracking-[0.2em] flex justify-between items-center relative z-10 ${
+              theme === 'light' ? 'border-slate-100 text-slate-500' : 'border-white/10 text-slate-500'
+            }`}>
+              <span className="flex items-center gap-1.5">
+                <Radio className="w-3.5 h-3.5 text-amber-500/80 shrink-0" />
+                {t("Sentra Platform")}
+              </span>
+              <span className={`font-black px-2 py-0.5 rounded text-[8px] tracking-widest uppercase font-mono ${
+                theme === 'light' ? 'text-amber-700 bg-amber-500/10' : 'text-amber-500 bg-amber-500/10 border border-amber-500/20'
+              }`}>
+                {t("Connected")}
+              </span>
             </div>
 
-            <button 
-              onClick={() => navigateTo('home')}
-              className={`flex items-center justify-between py-2 border-b border-slate-800 cursor-pointer hover:text-amber-500 ${currentPage === 'home' ? 'text-amber-500 font-extrabold' : 'text-slate-400'}`}
-            >
-              <span>01 // Home</span>
-              <ChevronRight className="w-4 h-4" />
-            </button>
+            {/* Main grid separation */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 relative z-10">
+              
+              {/* Left Wing: System Directories */}
+              <div className="space-y-4">
+                <span className={`text-[10px] font-bold tracking-[0.18em] border-l-2 border-amber-500 pl-2 block uppercase ${
+                  theme === 'light' ? 'text-slate-500' : 'text-slate-400'
+                }`}>
+                  {t("Navigation Menu")}
+                </span>
+                
+                <div className="flex flex-col gap-1.5">
+                  <button 
+                    type="button"
+                    onClick={() => navigateTo('home')}
+                    className={`flex items-center justify-between py-3 px-3.5 rounded-xl border transition-all cursor-pointer text-left ${
+                      currentPage === 'home' 
+                        ? 'bg-amber-500/10 border-amber-500/30 text-amber-600 font-extrabold' 
+                        : (theme === 'light' 
+                            ? 'bg-slate-50 border-slate-100 text-slate-700 hover:bg-slate-100' 
+                            : 'bg-white/2 border-transparent text-slate-300 hover:bg-white/5')
+                    }`}
+                  >
+                    <span>01 // {t("Home")}</span>
+                    <ChevronRight className="w-4 h-4 shrink-0" />
+                  </button>
 
-            {/* SOLUTIONS EXPANSION FOR MOBILE */}
-            <div className="flex flex-col gap-1.5 py-1">
-              <span className="text-[9px] text-slate-500 px-2 tracking-[0.2em] font-extrabold block">Solutions Registry</span>
-              {SOLUTIONS_ITEMS.map((item) => (
-                <button
-                  key={item.id}
-                  onClick={() => navigateTo(item.route)}
-                  className={`flex items-center justify-between py-2 px-3 rounded-lg hover:bg-slate-900 cursor-pointer ${currentPage === item.route ? 'text-amber-500 font-extrabold' : 'text-slate-400'}`}
-                >
-                  <span className="text-[10px] capitalize leading-relaxed text-left font-sans normal-case">{item.title}</span>
-                  <ChevronRight className="w-3.5 h-3.5 text-slate-500" />
-                </button>
-              ))}
+                  <button 
+                    type="button"
+                    onClick={() => navigateTo('products')}
+                    className={`flex items-center justify-between py-3 px-3.5 rounded-xl border transition-all cursor-pointer text-left ${
+                      currentPage === 'products' 
+                        ? 'bg-amber-500/10 border-amber-500/30 text-amber-600 font-extrabold' 
+                        : (theme === 'light' 
+                            ? 'bg-slate-50 border-slate-100 text-slate-700 hover:bg-slate-100' 
+                            : 'bg-white/2 border-transparent text-slate-300 hover:bg-white/5')
+                    }`}
+                  >
+                    <span>02 // {t("Products")}</span>
+                    <ChevronRight className="w-4 h-4 shrink-0" />
+                  </button>
+
+                  <button 
+                    type="button"
+                    onClick={() => navigateTo('case-studies')}
+                    className={`flex items-center justify-between py-3 px-3.5 rounded-xl border transition-all cursor-pointer text-left ${
+                      currentPage.startsWith('case-studies') 
+                        ? 'bg-amber-500/10 border-amber-500/30 text-amber-600 font-extrabold' 
+                        : (theme === 'light' 
+                            ? 'bg-slate-50 border-slate-100 text-slate-700 hover:bg-slate-100' 
+                            : 'bg-white/2 border-transparent text-slate-300 hover:bg-white/5')
+                    }`}
+                  >
+                    <span>03 // {t("Case Studies")}</span>
+                    <ChevronRight className="w-4 h-4 shrink-0" />
+                  </button>
+
+                  <button 
+                    type="button"
+                    onClick={() => navigateTo('about')}
+                    className={`flex items-center justify-between py-3 px-3.5 rounded-xl border transition-all cursor-pointer text-left ${
+                      currentPage === 'about' 
+                        ? 'bg-amber-500/10 border-amber-500/30 text-amber-600 font-extrabold' 
+                        : (theme === 'light' 
+                            ? 'bg-slate-50 border-slate-100 text-slate-700 hover:bg-slate-100' 
+                            : 'bg-white/2 border-transparent text-slate-300 hover:bg-white/5')
+                    }`}
+                  >
+                    <span>04 // {t("About Sentra & FAQ")}</span>
+                    <ChevronRight className="w-4 h-4 shrink-0" />
+                  </button>
+                </div>
+
+                {/* Mobile Language Swapper */}
+                <div className="mt-6 pt-6 border-t border-dashed border-slate-200 dark:border-white/10 flex flex-col gap-3">
+                  <span className={`text-[10px] font-bold tracking-[0.18em] border-l-2 border-amber-500 pl-2 block uppercase ${
+                    theme === 'light' ? 'text-slate-500' : 'text-slate-400'
+                  }`}>
+                    Language / भाषा / क्षेत्र
+                  </span>
+                  <div className="grid grid-cols-2 gap-2">
+                    {[
+                      { code: 'en' as const, name: 'EN (English)', flag: '🇺🇸' },
+                      { code: 'es' as const, name: 'ES (Español)', flag: '🇪🇸' },
+                      { code: 'hi' as const, name: 'HI (हिन्दी)', flag: '🇮🇳' },
+                      { code: 'te' as const, name: 'TE (తెలుగు)', flag: '🇮🇳' },
+                      { code: 'ta' as const, name: 'TA (தமிழ்)', flag: '🇮🇳' },
+                      { code: 'bn' as const, name: 'BN (বাংলা)', flag: '🇮🇳' },
+                      { code: 'kn' as const, name: 'KN (ಕನ್ನಡ)', flag: '🇮🇳' },
+                      { code: 'mr' as const, name: 'MR (मराठी)', flag: '🇮🇳' }
+                    ].map((item) => (
+                      <button
+                        key={item.code}
+                        type="button"
+                        onClick={() => setLanguage(item.code)}
+                        className={`py-2.5 rounded-xl border flex items-center justify-center gap-1.5 font-bold uppercase transition-all text-[9.5px] cursor-pointer ${
+                          language === item.code
+                            ? 'bg-amber-500/10 border-amber-500/30 text-amber-600 font-extrabold'
+                            : (theme === 'light' ? 'bg-slate-50 border-slate-100 hover:bg-slate-100 text-slate-600' : 'bg-white/2 border-transparent hover:bg-white/5 text-slate-400')
+                        }`}
+                      >
+                        <span>{item.flag}</span>
+                        <span>{item.name}</span>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+              </div>
+
+              {/* Right Wing: Core Solutions Matrix */}
+              <div className="space-y-4">
+                <span className={`text-[10px] font-bold tracking-[0.18em] border-l-2 border-amber-500 pl-2 block uppercase ${
+                  theme === 'light' ? 'text-slate-500' : 'text-slate-400'
+                }`}>
+                  {t("Core Solutions")}
+                </span>
+
+                <div className="grid grid-cols-1 gap-2">
+                  {SOLUTIONS_ITEMS.slice(0, 4).map((item) => {
+                    const SolutionIcon = item.icon;
+                    const isCurrent = currentPage === item.route;
+                    return (
+                      <button
+                        type="button"
+                        key={item.id}
+                        onClick={() => navigateTo(item.route)}
+                        className={`group p-2.5 rounded-xl border transition-all text-left flex items-start gap-3 cursor-pointer ${
+                          isCurrent 
+                            ? 'bg-amber-500/10 border-amber-500/40' 
+                            : (theme === 'light' 
+                                ? 'bg-slate-50 border-slate-100 hover:border-slate-200' 
+                                : 'bg-white/2 border-transparent hover:border-slate-800 hover:bg-white/5')
+                        }`}
+                      >
+                        <div className={`w-7 h-7 rounded-lg flex items-center justify-center border shrink-0 ${
+                          theme === 'light' ? 'bg-white border-slate-200' : 'bg-slate-950 border-white/10'
+                        }`}>
+                          <SolutionIcon className="w-4 h-4 text-amber-600 dark:text-amber-500" />
+                        </div>
+                        <div className="flex flex-col">
+                          <span className={`text-[9.5px] font-bold tracking-wide uppercase leading-tight ${
+                            theme === 'light' ? 'text-slate-800 group-hover:text-amber-600' : 'text-white group-hover:text-amber-500'
+                          }`}>
+                            {t(item.title).split(' & ')[0].split(' (')[0]}
+                          </span>
+                          <span className={`text-[8.5px] font-sans normal-case tracking-normal truncate w-40 sm:w-48 mt-0.5 ${
+                            theme === 'light' ? 'text-slate-500' : 'text-slate-400'
+                          }`}>
+                            {t(item.desc)}
+                          </span>
+                        </div>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
             </div>
 
-            <button 
-              onClick={() => navigateTo('products')}
-              className={`flex items-center justify-between py-2 border-b border-slate-800 cursor-pointer hover:text-amber-500 ${currentPage === 'products' ? 'text-amber-500 font-extrabold' : 'text-slate-400'}`}
-            >
-              <span>02 // Hardware Catalog</span>
-              <ChevronRight className="w-4 h-4" />
-            </button>
+            {/* Quick Contact & Telemetry section */}
+            <div className={`mt-4 pt-5 border-t grid grid-cols-1 sm:grid-cols-2 gap-4 text-left font-mono relative z-10 text-[10px] ${
+              theme === 'light' ? 'border-slate-100' : 'border-white/10'
+            }`}>
+              <div className="space-y-3">
+                <span className={`uppercase tracking-widest text-[8px] font-bold block ${
+                  theme === 'light' ? 'text-slate-400' : 'text-slate-500'
+                }`}>{t("Connected Coordinates")}</span>
+                <div className="flex flex-col gap-2">
+                  <a href="mailto:sentra@clovetech.com" className={`flex items-center gap-2 transition-colors cursor-pointer select-all ${
+                    theme === 'light' ? 'text-slate-600 hover:text-amber-600' : 'text-slate-300 hover:text-amber-500'
+                  }`}>
+                    <Mail className="w-3.5 h-3.5 text-amber-600 dark:text-amber-500" />
+                    <span>sentra@clovetech.com</span>
+                  </a>
+                  <a href="tel:+917893023322" className={`flex items-center gap-2 transition-colors cursor-pointer select-all ${
+                    theme === 'light' ? 'text-slate-600 hover:text-amber-600' : 'text-slate-300 hover:text-amber-500'
+                  }`}>
+                    <Phone className="w-3.5 h-3.5 text-amber-600 dark:text-amber-500" />
+                    <span>+91 7893023322</span>
+                  </a>
+                </div>
+              </div>
 
-            <button 
-              onClick={() => navigateTo('case-studies')}
-              className={`flex items-center justify-between py-2 border-b border-slate-800 cursor-pointer hover:text-amber-500 ${currentPage.startsWith('case-studies') ? 'text-amber-500 font-extrabold' : 'text-slate-400'}`}
-            >
-              <span>03 // Enterprise Case Studies</span>
-              <ChevronRight className="w-4 h-4" />
-            </button>
+              <div className="space-y-3">
+                <span className={`uppercase tracking-widest text-[8px] font-bold block ${
+                  theme === 'light' ? 'text-slate-400' : 'text-slate-500'
+                }`}>{t("Network Status")}</span>
+                <div className={`flex flex-col gap-2 ${theme === 'light' ? 'text-slate-600' : 'text-slate-300'}`}>
+                  <div className="flex items-center gap-2">
+                    <Clock className="w-3.5 h-3.5 text-amber-600 dark:text-amber-500/70" />
+                    <span>UTC Clock: {currentTime || "CALIBRATING..."}</span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <Server className="w-3.5 h-3.5 text-amber-600 dark:text-amber-500/70" />
+                    <span>Uptime SLA: 99.98%</span>
+                  </div>
+                </div>
+              </div>
+            </div>
 
-            <button 
-              onClick={() => navigateTo('about')}
-              className={`flex items-center justify-between py-2 cursor-pointer hover:text-amber-500 ${currentPage === 'about' ? 'text-amber-500 font-extrabold' : 'text-slate-400'}`}
-            >
-              <span>04 // About & Corporate</span>
-              <ChevronRight className="w-4 h-4" />
-            </button>
+            {/* CTA action block pinned inside mobile menu */}
+            <div className="mt-2 relative z-10">
+              <button
+                type="button"
+                onClick={() => navigateTo('contact')}
+                className="w-full py-3 px-4 bg-amber-600 hover:bg-amber-500 text-white font-mono text-[10px] font-extrabold uppercase tracking-widest rounded-xl transition-all duration-300 flex items-center justify-center gap-2.5 cursor-pointer shadow-lg shadow-amber-600/10 focus:outline-none"
+              >
+                <span>{t("Contact Support")}</span>
+                <ArrowRight className="w-4 h-4 text-white animate-pulse" />
+              </button>
+            </div>
 
-            <button 
-              onClick={() => navigateTo('contact')}
-              className={`flex items-center justify-between py-2 border-t border-slate-800 cursor-pointer hover:text-amber-500 ${currentPage === 'contact' ? 'text-amber-500 font-extrabold' : 'text-slate-400'}`}
-            >
-              <span>05 // Secure Contact Node</span>
-              <ChevronRight className="w-4 h-4" />
-            </button>
           </motion.div>
         )}
       </AnimatePresence>

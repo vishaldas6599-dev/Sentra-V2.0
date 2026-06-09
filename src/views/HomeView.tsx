@@ -2,10 +2,18 @@ import { motion } from 'motion/react';
 import { useState } from 'react';
 import { SystemTerminal } from '../components/SystemTerminal';
 import { DeploymentNetworkMap } from '../components/DeploymentNetworkMap';
-import { BridgeShowcase } from '../components/BridgeShowcase';
-import { ScrollHero } from '../components/ScrollHero';
-import { DigitalTwinSolutions } from '../components/DigitalTwinSolutions';
+import { SentraHero } from '../components/SentraHero';
+import { CinematicRotatingText } from '../components/CinematicRotatingText';
+import { CinematicScrollFloat } from '../components/CinematicScrollFloat';
+import { CinematicSolutionsGrid } from '../components/CinematicSolutionsGrid';
+import { DigitalTwinSimulation } from '../components/DigitalTwinSimulation';
+import { TelemetryMetrics } from '../components/TelemetryMetrics';
+import { HardwareArrays } from '../components/HardwareArrays';
+import { WorkflowSteps } from '../components/WorkflowSteps';
 import { PageRoute } from '../types';
+import { useTranslation } from '../LanguageContext';
+import { CinematicInfiniteSocialFeed } from '../components/CinematicInfiniteSocialFeed';
+import InfiniteMenu from '../components/InfiniteMenu';
 
 const HOME_DATA = {
   tagline: "Smart. Secure. Scalable.",
@@ -48,170 +56,105 @@ interface HomeViewProps {
 }
 
 export function HomeView({ onNavigate }: HomeViewProps) {
-  const [activeStep, setActiveStep] = useState(0);
+  const { t } = useTranslation();
 
   return (
     <div className="space-y-24">
       {/* Cinematic Scroll-driven Hero */}
-      <ScrollHero onNavigate={onNavigate} />
+      <SentraHero onNavigate={onNavigate} />
 
-      {/* Interactive Bridge Asset Showcase Section */}
-      <section className="relative py-16 px-6 bg-[#020407]">
-        <div className="max-w-7xl mx-auto">
-          <BridgeShowcase />
-        </div>
-      </section>
+      {/* Cinematic Rotating Text focal statement indicator */}
+      <CinematicRotatingText />
+
+      {/* Cinematic scroll-linked mission focal statement */}
+      <CinematicScrollFloat />
 
       {/* Immersive Digital Twin Interaction Space for Core Solutions */}
-      <DigitalTwinSolutions onNavigate={onNavigate} />
+      <DigitalTwinSimulation />
 
-      {/* Mapped 4-Step Vertical Canvas Lifecycle Pipeline where paths light up */}
-      <section className="relative py-24 px-6 bg-black border-b border-white/5">
-        <div className="max-w-6xl mx-auto">
-          
-          <div className="text-center space-y-4 mb-16">
-            <div className="inline-flex items-center gap-3">
-              <span className="w-1.5 h-1.5 rounded-full bg-amber-500 shadow-[0_0_8px_#f48120]" />
-              <span className="text-amber-500 font-mono text-xs tracking-[0.2em] uppercase font-bold text-glow-amber">Simple Step-by-Step Process</span>
+      {/* Cinematic Staggered Solutions Grid with spring-physics */}
+      <CinematicSolutionsGrid onNavigate={onNavigate} />
+
+      {/* Premium Hardware Sensor Systems visualizer */}
+      <HardwareArrays />
+
+      {/* Rebuilt Cinematic Workflow Steps Stage */}
+      <WorkflowSteps />
+
+      {/* Immersive HUD Telemetry Metrics Dashboard Section */}
+      <section className="relative py-12 px-2 sm:px-6 max-w-7xl mx-auto z-10" id="global-telemetry-metrics-section-container">
+        <TelemetryMetrics />
+      </section>
+
+      {/* Cinematic continuous scrolling B2B update marquee ticker */}
+      <section className="relative py-6 bg-transparent" id="cinematic-social-feed-section-container">
+        <CinematicInfiniteSocialFeed />
+      </section>
+
+      {/* Interactive Mainframe Hub (3D WebGL Infinite Menu Explorer) */}
+      <section className="relative py-12 px-6 bg-transparent border-t border-white/5" id="interactive-mainframe-3d-menu">
+        <div className="max-w-7xl mx-auto">
+          <div className="mb-12 text-center space-y-4">
+            <div className="inline-flex items-center gap-2.5">
+              <span className="w-1.5 h-1.5 rounded-full bg-amber-500 shadow-[0_0_8px_#f59e0b]" />
+              <span className="text-amber-500 font-mono text-xs tracking-[0.2em] uppercase font-bold">{t("Interactive 3D Mainframe")}</span>
             </div>
-            <h3 className="text-3xl md:text-5vw font-black font-display text-white uppercase tracking-tight text-glow-headline">
-              How We Secure Critical Structures
+            <h3 className="text-3xl md:text-5vw font-black font-display text-white uppercase tracking-tight">
+              {t("Explore Sentra Hub")}
             </h3>
             <p className="text-sm md:text-base text-slate-300 max-w-2xl mx-auto font-light leading-relaxed">
-              Discover how we safely monitor, transmit, and display structural safety metrics to keep public infrastructure safe.
+              {t("Grab, drag, and spin the WebGL cluster sphere below to browse our active telemetry arrays, physical sensors, and system layers in real-time.")}
             </p>
           </div>
-
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-stretch">
-            
-            {/* Left pipeline details column */}
-            <div className="lg:col-span-7 space-y-4">
-              {HOME_DATA.lifecycle.map((lc, index) => (
-                <button
-                  key={lc.step}
-                  onClick={() => setActiveStep(index)}
-                  onMouseEnter={() => setActiveStep(index)}
-                  className={`w-full text-left p-6 rounded-2xl border transition-all duration-300 relative overflow-hidden flex items-start gap-5 focus:outline-none cursor-pointer ${
-                    activeStep === index
-                      ? 'bg-slate-900/10 border-amber-500/30 shadow-[0_0_25px_rgba(245,158,11,0.04)]'
-                      : 'bg-transparent border-slate-800/80 hover:border-slate-800'
-                  }`}
-                >
-                  <div className={`w-11 h-11 rounded-xl flex items-center justify-center font-mono text-sm font-black shrink-0 border transition-colors ${
-                    activeStep === index ? 'bg-amber-600 text-white border-amber-500' : 'bg-slate-900/40 text-slate-400 border-slate-800'
-                  }`}>
-                    {lc.step}
-                  </div>
-                  
-                  <div className="space-y-1.5">
-                    <h4 className={`text-lg font-display font-bold tracking-tight uppercase transition-colors ${activeStep === index ? 'text-amber-500' : 'text-white'}`}>
-                      {lc.title}
-                    </h4>
-                    <p className="text-sm sm:text-base text-slate-400 leading-relaxed font-sans font-light normal-case tracking-normal">
-                      {lc.description}
-                    </p>
-                  </div>
-
-                  {/* Decorative active glow marker line */}
-                  {activeStep === index && (
-                    <div className="absolute left-0 top-0 bottom-0 w-[4px] bg-amber-500" />
-                  )}
-                </button>
-              ))}
-            </div>
-
-            {/* Right interactive thin vector scrolling canvas */}
-            <div className="lg:col-span-5 flex flex-col justify-between p-6 glass-panel border border-slate-800 rounded-[2rem] bg-slate-900/10 relative overflow-hidden min-h-[380px]">
-              <div className="absolute top-0 right-0 p-4 font-mono text-xs text-slate-500 uppercase tracking-[0.2em] font-bold">
-                Data Stream Simulator
-              </div>
-
-              <div className="text-sm font-mono text-amber-500 uppercase tracking-widest font-bold">
-                ACTIVE STEP: {activeStep+1} / 4
-              </div>
-
-              {/* Interactive Visual Canvas with thin pipelines */}
-              <div className="relative flex-1 flex items-center justify-center min-h-[220px] my-3">
-                <svg className="w-full h-full min-h-[200px] max-h-[220px] overflow-visible" viewBox="0 0 200 240">
-                  <line x1="100" y1="10" x2="100" y2="230" stroke="rgba(255,255,255,0.06)" strokeWidth="1.5" />
-                  
-                  {[40, 100, 160, 220].map((y, idx) => (
-                    <g key={idx}>
-                      <circle 
-                        cx="100" 
-                        cy={y} 
-                        r={activeStep === idx ? "10" : "6"} 
-                        fill={activeStep === idx ? "#f59e0b" : "#020617"} 
-                        stroke={activeStep === idx ? "#f59e0b" : "#334155"} 
-                        strokeWidth="1.5"
-                        className="transition-all duration-300"
-                      />
-                      <text 
-                        x="100" 
-                        y={y + 3} 
-                        textAnchor="middle" 
-                        fontSize="8" 
-                        fontFamily="monospace" 
-                        fill={activeStep === idx ? "#000" : "#64748b"}
-                        className="font-bold"
-                      >
-                        {idx + 1}
-                      </text>
-                      {activeStep === idx && (
-                        <circle
-                          cx="100"
-                          cy={y}
-                          r="18"
-                          stroke="#f59e0b"
-                          strokeWidth="1"
-                          fill="none"
-                          className="opacity-20 animate-ping"
-                        />
-                      )}
-                    </g>
-                  ))}
-
-                  {/* Flowing neon tracking particle */}
-                  <circle
-                    cx="100"
-                    cy={activeStep === 0 ? 40 : activeStep === 1 ? 100 : activeStep === 2 ? 160 : 220}
-                    r="4"
-                    fill="#f59e0b"
-                    filter="drop-shadow(0 0 5px #f59e0b)"
-                    className="transition-all duration-500"
-                  />
-                </svg>
-
-                <div className="absolute bottom-2 left-2 right-2 p-3 bg-slate-950/80 border border-slate-800 rounded-xl text-center text-xs font-mono text-slate-400">
-                  STATUS: SECURED SIGNAL ACTIVE
-                </div>
-              </div>
-
-              <div className="border-t border-slate-800 pt-3.5 flex justify-between items-center text-xs font-mono text-slate-500">
-                <span>LIFECYCLE STATUS: LIVE MONITORING</span>
-                <span>SECURED CORE TUNNEL OK</span>
-              </div>
-            </div>
-
+          
+          <div className="relative h-[550px] w-full rounded-3xl overflow-hidden border border-white/10 bg-slate-950/30 backdrop-blur-md shadow-2xl">
+            <InfiniteMenu 
+              items={[
+                {
+                  image: 'https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=700&q=80',
+                  link: '#global-telemetry-metrics-section-container',
+                  title: 'Telemetry Core',
+                  description: 'Active vibration sensors and digital alert dashboards.'
+                },
+                {
+                  image: 'https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=700&q=80',
+                  link: '#interactive-bridge-showcase',
+                  title: 'Sensor Grid',
+                  description: 'Triaxial tiltmeters and precise inclination monitoring.'
+                },
+                {
+                  image: 'https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=700&q=80',
+                  link: '#digital-twin-sim',
+                  title: 'Digital Twins',
+                  description: 'High-fidelity spatial strain tracking and FEA mappings.'
+                },
+                {
+                  image: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=700&q=80',
+                  link: '#global-coverage-map',
+                  title: 'Smart Infrastructure',
+                  description: 'Safety-centric engineering analytics deployed nationwide.'
+                }
+              ]} 
+              scale={0.88} 
+            />
           </div>
-
         </div>
       </section>
 
       {/* Deployment network map */}
-      <section className="relative py-24 px-6 bg-[#040609]">
+      <section className="relative py-24 px-6 bg-transparent border-t border-white/5">
         <div className="max-w-7xl mx-auto">
           
           <div className="mb-16 text-center space-y-4">
             <div className="inline-flex items-center gap-2.5">
               <span className="w-1.5 h-1.5 rounded-full bg-amber-500 shadow-[0_0_8px_#f59e0b]" />
-              <span className="text-amber-500 font-mono text-xs tracking-[0.2em] uppercase font-bold">Interactive Coverage Map</span>
+              <span className="text-amber-500 font-mono text-xs tracking-[0.2em] uppercase font-bold">{t("Interactive Coverage Map")}</span>
             </div>
             <h3 className="text-3xl md:text-5vw font-black font-display text-white uppercase tracking-tight">
-              Our National Project Footprint
+              {t("Our National Project Footprint")}
             </h3>
             <p className="text-sm md:text-base text-slate-300 max-w-2xl mx-auto font-light leading-relaxed">
-              Explore the nationwide network of bridges, highways, and flyovers monitored by Sentra safety systems across India.
+              {t("Explore the nationwide network of bridges, highways, and flyovers monitored by Sentra safety systems across India.")}
             </p>
           </div>
 

@@ -11,7 +11,8 @@ export type PageRoute =
   | 'case-studies'
   | 'case-studies/bridgepulse'
   | 'about'
-  | 'contact';
+  | 'contact'
+  | 'partnerships';
 
 export interface SolutionItem {
   id: string;

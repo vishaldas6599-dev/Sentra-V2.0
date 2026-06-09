@@ -1,6 +1,6 @@
 {
   "name": "Sentra - Smart. Secure. Scalable.",
   "description": "Connecting the world with IoT-powered sensing, data-driven insights, and structural health monitoring for critical infrastructure.",
-  "requestFramePermissions": [],
+  "requestFramePermissions": ["microphone"],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

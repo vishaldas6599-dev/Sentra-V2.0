@@ -1,0 +1,40 @@
+/* Draggable horizontal carousel scrolling snap controls */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;  /* Firefox */
+}
+
+/* Specific glows for product names inside the glass cover tilted cards */
+.text-glow-amber-title {
+  text-shadow: 0 0 10px rgba(245, 158, 11, 0.55), 0 0 20px rgba(245, 158, 11, 0.25);
+}
+
+.text-glow-headline {
+  text-shadow: 0 0 15px rgba(255, 255, 255, 0.15);
+}
+
+/* Outer wrapper clipping container to avoid unwanted overflow scrollbars on the main page view */
+#draggable-hardware-carousel-outer {
+  padding-top: 1rem;
+  padding-bottom: 2rem;
+  margin-left: -1rem;
+  margin-right: -1rem;
+  width: calc(100% + 2rem);
+}
+
+@media (min-width: 768px) {
+  #draggable-hardware-carousel-outer {
+    margin-left: -2rem;
+    margin-right: -2rem;
+    width: calc(100% + 4rem);
+  }
+}
+
+/* Ensure glass spec panel overlay has appropriate blurry backing */
+.backdrop-blur-xs {
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+}

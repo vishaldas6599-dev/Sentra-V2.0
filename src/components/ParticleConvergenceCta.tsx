@@ -372,7 +372,7 @@ export function ParticleConvergenceCta({ onNavigate }: ParticleConvergenceCtaPro
     <section 
       ref={containerRef}
       id="sentra-particle-convergence-cta"
-      className="relative py-28 px-6 bg-[#020306] border-t border-slate-900 overflow-hidden min-h-[580px] flex items-center justify-center"
+      className="relative py-20 px-6 bg-transparent border-t border-white/5 overflow-hidden min-h-[580px] flex items-center justify-center"
     >
       {/* Dynamic Grid Strata Behind */}
       <div className="absolute inset-0 cyber-grid-fine opacity-[0.015] pointer-events-none" />
@@ -384,8 +384,8 @@ export function ParticleConvergenceCta({ onNavigate }: ParticleConvergenceCtaPro
         style={{ width: '100%', height: '100%', display: 'block' }}
       />
 
-      {/* Foreground copy - absolutely centered and cleanly layered with negative space */}
-      <div className="relative z-10 max-w-3xl mx-auto text-center space-y-8 px-4">
+      {/* Foreground copy - absolutely centered floating ultra-glassmorphic HUD card */}
+      <div className="relative z-10 max-w-4xl mx-auto text-center space-y-8 p-8 md:p-14 bg-slate-950/30 backdrop-blur-3xl border border-white/10 shadow-[0_20px_60px_-15px_rgba(0,0,0,0.7)] rounded-[2rem]">
         
         <div className="inline-flex items-center gap-3 justify-center">
           <span className="p-1 px-2.5 rounded bg-amber-500/10 border border-amber-500/20 font-mono text-[8.5px] uppercase tracking-[0.3em] text-amber-500 font-black animate-pulse flex items-center gap-1.5">
@@ -409,7 +409,7 @@ export function ParticleConvergenceCta({ onNavigate }: ParticleConvergenceCtaPro
         <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4 select-none">
           <button 
             onClick={() => onNavigate('contact')}
-            className="px-8 py-3.5 bg-amber-600 text-white font-mono text-xs font-black uppercase tracking-wider rounded-xl hover:bg-amber-500 hover:shadow-[0_0_25px_rgba(245,158,11,0.45)] transition-all duration-300 flex items-center gap-2 cursor-pointer focus:outline-none shrink-0"
+            className="px-8 py-3.5 bg-amber-500 text-white font-mono text-xs font-black uppercase tracking-wider rounded-xl hover:bg-amber-400 hover:shadow-[0_0_25px_rgba(244,129,32,0.45)] transition-all duration-300 flex items-center gap-2 cursor-pointer focus:outline-none shrink-0"
           >
             <span>Schedule Technical Audit</span>
             <ArrowRight className="w-4 h-4" />
@@ -417,7 +417,7 @@ export function ParticleConvergenceCta({ onNavigate }: ParticleConvergenceCtaPro
           
           <button 
             onClick={() => onNavigate('products')}
-            className="px-8 py-3.5 bg-slate-900/80 hover:bg-slate-900 text-amber-500 font-mono text-xs font-black uppercase tracking-wider rounded-xl border border-amber-500/30 hover:border-amber-400 transition-all duration-300 flex items-center gap-2 cursor-pointer focus:outline-none shrink-0"
+            className="px-8 py-3.5 bg-white/5 backdrop-blur-sm hover:bg-white/10 text-amber-500 font-mono text-xs font-black uppercase tracking-wider rounded-xl border border-amber-500/30 hover:border-amber-400 transition-all duration-300 flex items-center gap-2 cursor-pointer focus:outline-none shrink-0"
           >
             <span>Explore Sensor Catalog</span>
           </button>

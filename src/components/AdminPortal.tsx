@@ -1,6 +1,5 @@
 import { useRef } from 'react';
 import { Shield, ArrowRight, LayoutGrid, Cpu, Activity, Box } from 'lucide-react';
-import { BridgeShowcase } from './BridgeShowcase';
 import { SolutionsBento } from './SolutionsBento';
 import { CaseStudyScanner } from './CaseStudyScanner';
 import { ReflectiveCatalog } from './ReflectiveCatalog';
@@ -139,11 +138,6 @@ export function AdminPortal({ onNavigate }: AdminPortalProps = {}) {
             </div>
           </div>
         </div>
-      </div>
-
-      {/* Structural Bridge Engineering Showcase Option */}
-      <div className="max-w-6xl mx-auto px-4 relative z-10" id="interactive-3d-bridge-showcase-blueprint">
-        <BridgeShowcase />
       </div>
 
       {/* Advanced, fluid animated SVG section wave transition */}
